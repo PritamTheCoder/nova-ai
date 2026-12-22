@@ -15,6 +15,7 @@ from backend.providers.base import (
     NovaTranscript,
     ProviderError,
     ProviderEvent,
+    ToolCall,
     TurnComplete,
     UserTranscript,
 )
@@ -508,3 +509,69 @@ def test_kokoro_says_namaste_the_nepali_way() -> None:
 
     assert fix_pronunciations("nˈæmæst, ˈɛvɹɪwˌʌn!") == "nəmˈʌstˌeɪ, ˈɛvɹɪwˌʌn!"
     assert fix_pronunciations("hˈɛloʊ!") == "hˈɛloʊ!"
+
+
+def test_gestures_in_round_brackets_become_expressions_too() -> None:
+    """Groq's model sometimes writes (nod) instead of [nod]; it must not be shown or spoken."""
+    text, expressions, held = take_expressions("(nod) I can help. (see above) Done.")
+    assert expressions == (Expression("neutral", "nod"),)
+    assert text.strip() == "I can help. (see above) Done."  # other brackets are kept
+    assert held == ""
+
+
+def test_a_round_bracket_tag_split_across_chunks_is_held_then_parsed() -> None:
+    text, expressions, held = take_expressions("Sure (no")
+    assert (text, expressions, held) == ("Sure ", (), "(no")
+    text, expressions, _ = take_expressions(held + "d) here.")
+    assert (text.strip(), expressions) == ("here.", (Expression("neutral", "nod"),))
+
+
+# ----- looking through the camera (Groq and offline modes) ----------------------------------
+
+
+async def _ask_and_answer_look(
+    knowledge: KnowledgeBase, question: str, result: dict[str, object] | None
+) -> tuple[list[ProviderEvent], FakeLlm]:
+    """Ask a question; if NOVA asks to look, answer with ``result`` like the orchestrator does."""
+    provider, _, language_model, _ = await connected(knowledge)
+    await provider.send_text(question)
+    events: list[ProviderEvent] = []
+    async with asyncio.timeout(2):
+        async for event in provider.events():
+            events.append(event)
+            if isinstance(event, ToolCall) and result is not None:
+                await provider.send_tool_result(event, result)
+            if isinstance(event, TurnComplete):
+                break
+    await provider.close()
+    return events, language_model
+
+
+async def test_a_visual_question_looks_through_the_camera_first(knowledge: KnowledgeBase) -> None:
+    seen = {"available": True, "description": "A red mug with a white handle."}
+    events, language_model = await _ask_and_answer_look(knowledge, "What am I holding?", seen)
+    calls = [event for event in events if isinstance(event, ToolCall)]
+    assert [(call.name, call.arguments["question"]) for call in calls] == [
+        ("look_at_camera", "What am I holding?")
+    ]
+    _, messages = language_model.calls[0]
+    assert "A red mug with a white handle." in messages[-1][1]
+
+
+async def test_when_the_camera_is_off_nova_is_told_to_ask_for_it(knowledge: KnowledgeBase) -> None:
+    off = {"available": False, "reason": "camera is off"}
+    _, language_model = await _ask_and_answer_look(knowledge, "Can you see this?", off)
+    _, messages = language_model.calls[0]
+    assert "camera is off" in messages[-1][1] and "switch it on" in messages[-1][1]
+
+
+async def test_ordinary_questions_do_not_touch_the_camera(knowledge: KnowledgeBase) -> None:
+    events, _ = await _ask_and_answer_look(knowledge, "What is psychological ownership?", None)
+    assert not any(isinstance(event, ToolCall) for event in events)
+
+
+def test_the_backup_prompt_explains_camera_notes() -> None:
+    from backend.conversation.context import build_offline_instruction
+
+    prompt = build_offline_instruction("You are NOVA.", "groq")
+    assert "<camera>" in prompt and "look at the camera" not in prompt

@@ -1,13 +1,18 @@
 """On-demand vision: one still frame plus a question → one short description."""
 
 import asyncio
-from collections.abc import Callable
+import logging
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Final
 
 from google import genai
 from google.genai import types
+
+from backend.providers.base import VisionProvider
+
+logger = logging.getLogger(__name__)
 
 VISION_INSTRUCTION: Final = (
     "You are looking at one still frame from a classroom webcam, shared with consent. "
@@ -87,3 +92,30 @@ class GeminiVision:
             GEMINI_TIMEOUT_SECONDS,
         )
         return (response.text or "").strip()
+
+
+class FallbackVision:
+    """Ask each vision provider in turn until one answers (e.g. local Qwen, Gemini, Groq)."""
+
+    def __init__(self, providers: Sequence[VisionProvider]) -> None:
+        if not providers:
+            raise ValueError("FallbackVision needs at least one provider")
+        self._providers = tuple(providers)
+        self.name = "+".join(provider.name for provider in self._providers)
+
+    async def describe(self, jpeg: bytes, question: str) -> str:
+        *earlier, last = self._providers
+        for provider in earlier:
+            try:
+                description = await provider.describe(jpeg, question)
+            except Exception:  # any model failure: log it and let the next provider look
+                logger.exception(
+                    "vision provider failed; trying the next", extra={"provider": provider.name}
+                )
+                continue
+            if description.strip():
+                return description
+            logger.warning(
+                "vision provider saw nothing; trying the next", extra={"provider": provider.name}
+            )
+        return await last.describe(jpeg, question)

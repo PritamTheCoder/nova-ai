@@ -13,7 +13,6 @@ services:
       NOVA_PORT: "8765"
       NOVA_KOKORO_MODEL_PATH: models/kokoro/kokoro-v1.0.int8.onnx
       NOVA_KOKORO_VOICES_PATH: models/kokoro/voices-v1.0.bin
-      NOVA_VISION_PROVIDER: "off"
     volumes:
       - nova-data:/app/data # conversation memory survives restarts; `docker compose down -v` clears it
     restart: unless-stopped

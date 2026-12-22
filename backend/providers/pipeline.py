@@ -7,6 +7,7 @@ import asyncio
 import logging
 import re
 import time
+import uuid
 from collections.abc import (
     AsyncIterator,
     Callable,
@@ -59,8 +60,17 @@ KNOWLEDGE_SUMMARY_CHARS: Final = 320  # course summaries run to ~900 chars
 
 _SENTENCE_END: Final = re.compile(r"[.!?]+[\"')\]]*\s+")
 _CLAUSE_END: Final = re.compile(r"[,;:][\"')\]]*\s+")
-_TAG: Final = re.compile(r"\s*\[([A-Za-z][A-Za-z _-]{0,20})\]")
-_PARTIAL_TAG: Final = re.compile(r"\[[A-Za-z _-]{0,21}$")
+# [nod] as instructed; (nod) too, which the Groq model sometimes writes instead.
+_TAG: Final = re.compile(r"\s*(?:\[([A-Za-z][A-Za-z _-]{0,20})\]|\(([A-Za-z][A-Za-z _-]{0,20})\))")
+_PARTIAL_TAG: Final = re.compile(r"[\[(][A-Za-z _-]{0,21}$")
+# shortcut: a word list, not the model, decides when to look; widen it if visual questions slip by.
+VISION_QUESTION: Final = re.compile(
+    r"\b(?:what am i (?:holding|wearing|showing|doing)|in my hand|can you see|do you see"
+    r"|what do you see|look at (?:this|me)|what(?:'s| is) (?:this|that)|how many fingers"
+    r"|camera|what colou?r is)\b",
+    re.IGNORECASE,
+)
+LOOK_TIMEOUT_SECONDS: Final = 15.0
 
 
 # ----- pure text helpers ------------------------------------------------------------------
@@ -136,7 +146,7 @@ def take_expressions(
     expressions: list[Expression] = []
 
     def strip_tag(match: re.Match[str]) -> str:
-        expression = _expression(match.group(1))
+        expression = _expression(match.group(1) or match.group(2))
         if expression is None:
             return match.group(0)
         expressions.append(expression)
@@ -218,6 +228,7 @@ class PipelineProvider:
         self._history: list[tuple[str, str]] = []
         self._system = ""
         self._audio_playing_until = 0.0
+        self._looking: asyncio.Future[Mapping[str, object]] | None = None
 
     async def connect(
         self, system_instruction: str, tools: Sequence[ToolSpec], resume_handle: str | None
@@ -254,7 +265,8 @@ class PipelineProvider:
         self._start(self._listen_and_reply(pcm))
 
     async def send_tool_result(self, call: ToolCall, result: Mapping[str, object]) -> None:
-        """This mode never calls tools."""
+        if self._looking is not None and not self._looking.done():
+            self._looking.set_result(result)
 
     async def events(self) -> AsyncIterator[ProviderEvent]:
         while (event := await self._events.get()) is not None:
@@ -312,7 +324,8 @@ class PipelineProvider:
             if is_cue
             else await asyncio.to_thread(self._knowledge.search, text)
         )
-        prompt = render_knowledge(result) + text
+        camera = "" if is_cue or not VISION_QUESTION.search(text) else await self._look(text)
+        prompt = camera + render_knowledge(result) + text
         messages = (*self._history[-HISTORY_MESSAGES:], ("user", prompt))
         spoken: list[str] = []
         try:
@@ -336,6 +349,23 @@ class PipelineProvider:
         finally:
             # An interrupted reply is remembered as far as it was spoken.
             self._history.extend((("user", text), ("assistant", " ".join(spoken))))
+
+    async def _look(self, question: str) -> str:
+        """Ask the app for one camera frame's description, as Gemini's look_at_camera tool does."""
+        self._looking = asyncio.get_running_loop().create_future()
+        self._emit(ToolCall(uuid.uuid4().hex, "look_at_camera", {"question": question}))
+        try:
+            result = await asyncio.wait_for(self._looking, LOOK_TIMEOUT_SECONDS)
+        except TimeoutError:
+            result = {"available": False, "reason": "vision took too long"}
+        finally:
+            self._looking = None
+        if result.get("available") is True:
+            return f"<camera>One camera frame, just now: {result.get('description')}</camera>\n"
+        return (
+            f"<camera>Could not look: {result.get('reason')}. If the camera is off, ask them to "
+            "switch it on, or to describe it.</camera>\n"
+        )
 
     # shortcut: Kokoro runs ~3x slower while Qwen decodes (shared memory bandwidth, measured even
     # across processes), which costs ~2 s of first audio; if offline mode must answer faster,

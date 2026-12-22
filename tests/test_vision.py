@@ -167,3 +167,84 @@ async def test_instruction_says_no_camera_when_vision_is_switched_off(
     await settle()
     assert "Camera: unavailable" in harness.provider.connects[0].system_instruction
     await harness.orchestrator.close()
+
+
+# ----- fallback chain ---------------------------------------------------------------------
+
+
+class _ScriptedVision:
+    def __init__(self, name: str, answer: str | Exception) -> None:
+        self.name = name
+        self._answer = answer
+        self.calls = 0
+
+    async def describe(self, jpeg: bytes, question: str) -> str:
+        self.calls += 1
+        if isinstance(self._answer, Exception):
+            raise self._answer
+        return self._answer
+
+
+async def test_fallback_vision_moves_on_when_a_provider_fails_or_sees_nothing() -> None:
+    from backend.providers.vision import FallbackVision
+
+    broken = _ScriptedVision("local", RuntimeError("model crashed"))
+    blind = _ScriptedVision("gemini", "  ")
+    working = _ScriptedVision("groq", "A red mug.")
+    vision = FallbackVision((broken, blind, working))
+    assert await vision.describe(b"jpeg", "What is this?") == "A red mug."
+    assert (broken.calls, blind.calls, working.calls) == (1, 1, 1)
+
+
+async def test_fallback_vision_stops_at_the_first_answer() -> None:
+    from backend.providers.vision import FallbackVision
+
+    first, second = _ScriptedVision("local", "A pen."), _ScriptedVision("groq", "unused")
+    assert await FallbackVision((first, second)).describe(b"jpeg", "?") == "A pen."
+    assert second.calls == 0
+
+
+async def test_fallback_vision_reports_the_last_failure_when_all_fail() -> None:
+    from backend.providers.vision import FallbackVision
+
+    vision = FallbackVision(
+        (_ScriptedVision("local", RuntimeError("a")), _ScriptedVision("groq", RuntimeError("b")))
+    )
+    with pytest.raises(RuntimeError, match="b"):
+        await vision.describe(b"jpeg", "?")
+
+
+def _vision_chain(**values: object) -> tuple[str, ...]:
+    from backend.application import build_vision_chain
+    from backend.config import detect_capabilities
+    from tests.test_config import make_settings
+
+    settings = make_settings(**values)
+    return tuple(p.name for p in build_vision_chain(settings, detect_capabilities(settings)))
+
+
+def test_without_a_local_model_groq_does_the_looking(tmp_path: Path) -> None:
+    """Linux or Docker: no MLX model, so the camera works through Groq."""
+    assert _vision_chain(GROQ_API_KEY="g") == ("groq",)
+
+
+def test_vision_chain_runs_local_then_gemini_then_groq(tmp_path: Path) -> None:
+    qwen = tmp_path / "qwen"
+    qwen.mkdir()
+    chain = _vision_chain(
+        GEMINI_API_KEY="k", GROQ_API_KEY="g", local_vlm_path=qwen, vision_model="gemini-x"
+    )
+    assert chain == ("local", "gemini", "groq")
+
+
+def test_gemini_first_when_chosen_and_nothing_when_off(tmp_path: Path) -> None:
+    qwen = tmp_path / "qwen"
+    qwen.mkdir()
+    common: dict[str, object] = {
+        "GEMINI_API_KEY": "k",
+        "GROQ_API_KEY": "g",
+        "local_vlm_path": qwen,
+        "vision_model": "gemini-x",
+    }
+    assert _vision_chain(**common, vision_provider="gemini") == ("gemini", "local", "groq")
+    assert _vision_chain(**common, vision_provider="off") == ()

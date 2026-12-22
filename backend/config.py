@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     # token 0.41 s median, 0/8 empty replies; gpt-oss-120b 0.19 s but 1/8 empty.
     groq_llm_model: str = "qwen/qwen3.8-27b"
     groq_asr_model: str = "whisper-large-v3-turbo"
+    # Accepts images (verified 2026-12-22); the camera's last resort, and the only vision on
+    # machines without the local model (Linux, Docker). Shares the key's daily request limit.
+    groq_vision_model: str = "qwen/qwen3.8-27b"
     gemini_api_key_3: SecretStr | None = Field(
         default=None,
         validation_alias=AliasChoices(

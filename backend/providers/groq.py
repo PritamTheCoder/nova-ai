@@ -4,6 +4,7 @@ Paired with local Kokoro in the pipeline provider: Groq hears and writes, the la
 Model ids verified against Groq's /models list for the configured key on 2026-12-21.
 """
 
+import base64
 import io
 import json
 import wave
@@ -11,6 +12,8 @@ from collections.abc import AsyncGenerator, Mapping, Sequence
 from typing import Final
 
 import httpx
+
+from backend.providers.vision import MAX_ANSWER_TOKENS, build_vision_prompt
 
 GROQ_BASE_URL: Final = "https://api.groq.com/openai/v1"
 # A transcription or a first token arrives in under a second; anything slower is a failure.
@@ -125,3 +128,45 @@ class GroqLlm:
                         yield content
         except httpx.HTTPError as error:
             raise _failure("reply", error) from error
+
+
+class GroqVision:
+    """Looks at one camera frame with a Groq model that accepts images (no local model needed).
+
+    Verified 2026-12-22: qwen/qwen3.8-27b described the test frame correctly.
+    """
+
+    name = "groq"
+
+    def __init__(self, model: str, client: httpx.AsyncClient) -> None:
+        self._model = model
+        self._client = client
+
+    async def describe(self, jpeg: bytes, question: str) -> str:
+        image = base64.b64encode(jpeg).decode("ascii")
+        body = {
+            "model": self._model,
+            "max_tokens": MAX_ANSWER_TOKENS,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": build_vision_prompt(question)},
+                        {
+                            "type": "image_url",
+                            "image_url": {"url": f"data:image/jpeg;base64,{image}"},
+                        },
+                    ],
+                }
+            ],
+        }
+        try:
+            response = await self._client.post("/chat/completions", json=body)
+            response.raise_for_status()
+        except httpx.HTTPError as error:
+            raise _failure("vision", error) from error
+        match response.json():
+            case {"choices": [{"message": {"content": str(content)}}]}:
+                return content.strip()
+            case _:
+                return ""

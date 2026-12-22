@@ -19,7 +19,12 @@ from backend.memory.session_store import SessionStore
 from backend.providers.base import ConversationProvider, ProviderConnectionError, VisionProvider
 from backend.providers.keys import KeyRing
 from backend.providers.realtime import GeminiLiveProvider
-from backend.providers.vision import WARM_UP_IMAGE, GeminiVision, LocalQwenVision
+from backend.providers.vision import (
+    WARM_UP_IMAGE,
+    FallbackVision,
+    GeminiVision,
+    LocalQwenVision,
+)
 from backend.transport.websocket import create_router
 
 if TYPE_CHECKING:
@@ -164,18 +169,42 @@ def build_pipeline_factory(
     )
 
 
-def build_vision(settings: Settings, capabilities: Capabilities) -> VisionProvider | None:
+def build_vision_chain(
+    settings: Settings, capabilities: Capabilities
+) -> tuple[VisionProvider, ...]:
+    """Every vision provider this machine has, the chosen one first: local, Gemini, Groq."""
+    if settings.vision_provider == "off":
+        return ()
     key = next(iter(settings.gemini_api_keys()), None)
-    local_path = settings.local_vlm_path
-    if (
-        settings.vision_provider == "local"
-        and local_path is not None
-        and capabilities.has_local_llm
-    ):
-        return LocalQwenVision(local_path.expanduser())
-    if settings.vision_provider == "gemini" and key is not None and settings.vision_model:
-        return GeminiVision(key.get_secret_value(), settings.vision_model)
-    return None
+    local_path, groq_key = settings.local_vlm_path, settings.groq_api_key
+    local: tuple[VisionProvider, ...] = (
+        (LocalQwenVision(local_path.expanduser()),)
+        if capabilities.has_local_llm and local_path is not None
+        else ()
+    )
+    gemini: tuple[VisionProvider, ...] = (
+        (GeminiVision(key.get_secret_value(), settings.vision_model),)
+        if key is not None and settings.vision_model
+        else ()
+    )
+    groq: tuple[VisionProvider, ...] = ()
+    if capabilities.has_groq and groq_key is not None:
+        from backend.providers.groq import GroqVision, make_client
+
+        client = make_client(groq_key.get_secret_value())
+        groq = (GroqVision(settings.groq_vision_model, client),)
+    first, second = (gemini, local) if settings.vision_provider == "gemini" else (local, gemini)
+    return (*first, *second, *groq)
+
+
+def build_vision(chain: tuple[VisionProvider, ...]) -> VisionProvider | None:
+    match chain:
+        case ():
+            return None
+        case (only,):
+            return only
+        case _:
+            return FallbackVision(chain)
 
 
 async def _warm_up(vision: LocalQwenVision) -> None:
@@ -203,13 +232,13 @@ def create_app(settings: Settings, provider_overrides: ProviderFactories | None 
         if provider_overrides is not None
         else build_provider_factories(settings, capabilities, knowledge)
     )
-    vision = build_vision(settings, capabilities)
+    vision_chain = build_vision_chain(settings, capabilities)
+    vision = build_vision(vision_chain)
+    local_vision = next((v for v in vision_chain if isinstance(v, LocalQwenVision)), None)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
-        warm_up = (
-            asyncio.create_task(_warm_up(vision)) if isinstance(vision, LocalQwenVision) else None
-        )
+        warm_up = asyncio.create_task(_warm_up(local_vision)) if local_vision is not None else None
         yield
         if warm_up is not None:
             warm_up.cancel()

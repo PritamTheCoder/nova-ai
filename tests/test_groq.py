@@ -101,3 +101,34 @@ async def test_llm_reports_a_reply_that_stays_empty() -> None:
     llm = GroqLlm("qwen/qwen3.8-27b", client=_transport(httpx.MockTransport(handle)))
     with pytest.raises(GroqError, match="empty"):
         _ = [piece async for piece in llm.stream("s", (("user", "hi"),))]
+
+
+async def test_groq_vision_sends_the_frame_as_an_image_and_returns_the_answer() -> None:
+    from backend.providers.groq import GroqVision
+
+    bodies: list[dict[str, object]] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": " A red mug. "}}]})
+
+    vision = GroqVision("qwen/qwen3.8-27b", client=_transport(httpx.MockTransport(handle)))
+    assert await vision.describe(b"\xff\xd8jpeg", "What am I holding?") == "A red mug."
+    body = bodies[0]
+    assert body["model"] == "qwen/qwen3.8-27b"
+    content = body["messages"][0]["content"]  # type: ignore[index]
+    image = next(part for part in content if part["type"] == "image_url")
+    assert image["image_url"]["url"].startswith("data:image/jpeg;base64,")
+    text = next(part for part in content if part["type"] == "text")["text"]
+    assert "What am I holding?" in text and "identify" in text.lower()  # same privacy rules
+
+
+async def test_groq_vision_failures_are_groq_errors() -> None:
+    from backend.providers.groq import GroqVision
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, json={})
+
+    vision = GroqVision("qwen/qwen3.8-27b", client=_transport(httpx.MockTransport(handle)))
+    with pytest.raises(GroqError, match="429"):
+        await vision.describe(b"jpeg", "?")

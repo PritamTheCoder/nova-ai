@@ -26,7 +26,7 @@ COPY scripts scripts
 RUN useradd --create-home nova && mkdir -p data && chown -R nova data
 USER nova
 
-ENV NOVA_HOST=0.0.0.0 NOVA_PORT=8765 NOVA_VISION_PROVIDER=off
+ENV NOVA_HOST=0.0.0.0 NOVA_PORT=8765
 EXPOSE 8765
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health')"
