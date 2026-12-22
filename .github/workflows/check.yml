@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2  # setup-uv publishes no moving major tag
       # The full set, so pyright can check the Apple Silicon code too (it installs on Linux; it
       # just is not used there).
       - name: Install dependencies
