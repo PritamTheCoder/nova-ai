@@ -1,0 +1,15 @@
+.env
+.git
+.venv
+data
+models
+docs
+tests
+worktrees
+.claude
+.impeccable
+.superpowers
+.pytest_cache
+.ruff_cache
+**/__pycache__
+VISION_PLAN.md

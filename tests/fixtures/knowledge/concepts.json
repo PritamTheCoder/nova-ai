@@ -1,0 +1,8 @@
+[
+  {"id": "psychological_ownership", "name": "Psychological ownership", "aliases": ["sense of ownership"],
+   "summary": "Feeling that work is 'mine' without legal equity; may support care and initiative.", "source_ids": ["1"], "pages": [4]},
+  {"id": "initiative", "name": "Initiative", "aliases": [],
+   "summary": "Action without waiting for every instruction.", "source_ids": [], "pages": [5]},
+  {"id": "accountability", "name": "Accountability", "aliases": ["responsibility"],
+   "summary": "Being answerable for a decision or result.", "source_ids": [], "pages": [5]}
+]

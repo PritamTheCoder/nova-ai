@@ -1,0 +1,235 @@
+:root {
+  color-scheme: dark;
+  --bg-0: #0b0b0c;
+  --bg-1: #151517;
+  --ink: #f5f5f7;
+  --ink-2: rgba(245, 245, 247, 0.72);
+  --ink-3: rgba(245, 245, 247, 0.58); /* ≥4.5:1 on the background */
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #6e9bff;
+  --listening: #8ee6b4;
+  --thinking: #c8b6ff;
+  --speaking: #ffffff;
+  --error: #ff8a80;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: -apple-system, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(120% 90% at 50% 35%, var(--bg-1) 0%, var(--bg-0) 70%);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.stage {
+  position: relative;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+}
+
+/* ----- status ----------------------------------------------------------------------------- */
+.status { padding-top: 3.2vh; text-align: center; z-index: 2; }
+.state-pill {
+  display: inline-flex; align-items: center; gap: 0.55em;
+  margin: 0; padding: 0.42em 1.05em;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #161719;
+  font-size: clamp(1.3rem, 2vw, 2.25rem); font-weight: 600; letter-spacing: .01em;
+  color: var(--ink-2);
+  transition: color 250ms var(--ease), border-color 250ms var(--ease);
+}
+.state-pill::before {
+  content: ""; width: 0.5em; height: 0.5em; border-radius: 50%;
+  background: var(--ink-3); transition: background 250ms var(--ease);
+}
+.state-pill[data-state="LISTENING"]::before, .state-pill[data-state="INTERRUPTED"]::before { background: var(--listening); }
+.state-pill[data-state="PROCESSING"]::before { background: var(--thinking); }
+.state-pill[data-state="SPEAKING"]::before { background: var(--speaking); }
+.state-pill[data-state="ERROR"], .state-pill[data-state="RECONNECTING"] { color: var(--error); }
+.state-pill[data-state="ERROR"]::before, .state-pill[data-state="RECONNECTING"]::before { background: var(--error); }
+.speaker { margin: .35rem auto 0; max-width: 38vw; font-size: clamp(1rem, 1.6vw, 1.65rem); font-weight: 600; color: var(--ink); background: #151517; border-radius: .35em; padding: .08em .45em; overflow-wrap: anywhere; }
+.speaker:empty { display: none; }
+
+/* ----- avatar ----------------------------------------------------------------------------- */
+.avatar {
+  align-self: end;
+  width: min(100vh, 96vw);
+  height: 78vh;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.avatar svg { width: 100%; height: 100%; overflow: visible; }
+.avatar.is-3d { width: 100vw; height: 100vh; position: absolute; inset: 0; pointer-events: none; transition: opacity 600ms var(--ease); }
+.avatar.is-3d canvas { display: block; }
+.avatar.is-dimmed { opacity: 0.6; }
+.avatar.is-capybara { position: absolute; inset: 0; width: 100vw; height: 100vh; display: flex; justify-content: center; pointer-events: none; transition: opacity 600ms var(--ease); }
+.avatar .capybara-stage {
+  position: relative; height: 100vh; aspect-ratio: 1696 / 1600; max-width: 100vw;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+.capybara-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ----- subtitles -------------------------------------------------------------------------- */
+/* A protected band at the bottom: captions stay readable over the avatar at any width. */
+.subtitles {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none; text-align: center;
+  padding: 1rem max(1.25rem, calc(50vw - 620px)) calc(3vh + 3.6rem);
+}
+.subtitles::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 300ms var(--ease);
+  background: linear-gradient(to bottom, transparent, rgba(6, 6, 8, 0.92) 4rem);
+}
+.subtitles:has(.visible)::before { opacity: 1; }
+.subtitle-line {
+  margin: 0.3em 0; font-size: clamp(1.35rem, 2.25vw, 2.5rem); line-height: 1.3; font-weight: 400;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 300ms var(--ease), transform 300ms var(--ease);
+  display: flex; align-items: flex-start; gap: .65em; text-align: left; visibility: hidden; transition: opacity 300ms var(--ease), transform 300ms var(--ease), visibility 0s 300ms;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+}
+.subtitle-line.visible { visibility: visible; transition-delay: 0s; opacity: 1; transform: none; }
+.subtitle-line .who { flex: 0 0 22%; text-align: right; color: var(--listening); font-size: .88em; font-weight: 650; overflow-wrap: anywhere; }
+#subtitle-nova .who { color: var(--ink); }
+.subtitle-line .said { display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; max-height: 2.6em; overflow-wrap: anywhere; color: var(--ink); }
+@media (min-width: 901px) {
+  .stage:has(.camera.on) .subtitles { padding-inline: max(calc(2.4vw + 248px), calc(50vw - 620px)); } /* preview: 220px + 2.4vw edge + gap */
+}
+
+/* ----- camera ----------------------------------------------------------------------------- */
+.camera {
+  position: absolute; right: 2.4vw; bottom: 2.6vh; margin: 0;
+  width: 220px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+  background: #111; border: 1px solid var(--line); z-index: 3;
+}
+.camera video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.camera-off {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 0.8rem; color: var(--ink-3); letter-spacing: 0.04em;
+}
+.camera.on .camera-off { display: none; }
+/* Camera off: shrink to a small mic indicator so the corner does not compete with the stage. */
+.camera:not(.on) { width: 112px; aspect-ratio: auto; height: 30px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); }
+.camera:not(.on) .camera-off { font-size: 0.68rem; opacity: 0.7; }
+@media (max-width: 900px) { .camera { top: 3.4vh; bottom: auto; } }
+.mic-level { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; }
+
+.label-ai {
+  position: absolute; left: 2.4vw; top: 3.4vh; margin: 0;
+  font-size: 0.72rem; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+.label-ai, .avatar-credit, .avatar-loading {
+  z-index: 11; color: #dddde2; background: #151517;
+  padding: .22em .55em; border-radius: .35em; pointer-events: none;
+}
+.label-ai { font-size: clamp(.8rem, 1vw, 1rem); }
+.avatar-credit, .avatar-loading { position: absolute; margin: 0; }
+.avatar-credit { bottom: 0; left: 2.4vw; font-size: clamp(.75rem, .85vw, .95rem); }
+.avatar-loading { right: 2.4vw; top: 22vh; font-size: 1rem; }
+
+/* ----- start overlay ---------------------------------------------------------------------- */
+.start {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem;
+  background: rgba(8, 8, 9, 0.55); backdrop-filter: blur(6px); z-index: 10;
+}
+.start[hidden] { display: none; }
+.start-button {
+  font: 500 1.15rem var(--font); letter-spacing: 0.02em; color: #000; background: var(--ink);
+  border: 0; border-radius: 999px; padding: 0.9em 2em; cursor: pointer;
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+}
+.start-button:hover { transform: scale(1.03); }
+.start-button:disabled { opacity: 0.5; cursor: default; }
+.start-hint { margin: 0; font-size: 0.85rem; color: var(--ink-3); max-width: 34rem; text-align: center; }
+.start-hint.is-problem { color: #ffb4a8; }
+.start-secondary {
+  font: 500 0.85rem var(--font); color: var(--ink-2); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.55em 1.3em;
+}
+.start-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ----- text input ------------------------------------------------------------------------- */
+.text-form { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); width: min(520px, 60vw); z-index: 4; }
+.text-form input {
+  width: 100%; padding: 0.7em 1.1em; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05); color: var(--ink); font: 0.95rem var(--font);
+  opacity: 1; background-color: #161719;
+}
+.text-form input:focus, .text-form:hover input { opacity: 1; outline: none; border-color: rgba(255, 255, 255, 0.28); }
+/* No microphone: typing is the way to talk, so the field is fully visible and larger. */
+.stage.is-text-mode .text-form { width: min(680px, calc(100vw - 2.5rem)); }
+.stage.is-text-mode .text-form input { opacity: 1; font-size: 1.1rem; border-color: var(--accent); background: rgba(255, 255, 255, 0.08); }
+
+/* ----- presenter controls (auto-hide) ------------------------------------------------------ */
+.controls {
+  position: absolute; left: 2.4vw; top: calc(3.4vh + 1.8rem); display: flex; flex-wrap: wrap; gap: 0.4rem; z-index: 5;
+  max-width: calc(50vw - 140px);
+}
+/* :where keeps this weak: :not(#id) alone would outrank the show rules below and hide them for good. */
+.controls > button:where(:not(#btn-mute)) { opacity: 0; pointer-events: none; }
+.stage.show-controls .controls > button, .controls:focus-within > button,
+.controls:hover > button { opacity: 1; pointer-events: auto; }
+.controls select { max-width: min(14rem, 22vw); }
+@media (max-width: 900px) {
+  .controls { max-width: 23vw; }
+  .controls button, .controls select { min-height: 2rem; }
+}
+.stage :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.stage .text-form input:focus-visible { outline: 3px solid var(--accent); }
+.text-form input::placeholder { color: #c6c7ce; }
+.stage.is-text-mode .text-form input { background-color: #18191c; }
+.controls button, .controls select {
+  font: 500 0.78rem var(--font); letter-spacing: 0.02em; color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.5em 0.95em; cursor: pointer;
+}
+.controls button[aria-pressed="true"] { color: #000; background: var(--ink); }
+.controls button:focus-visible, .controls select:focus-visible, .start-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ----- diagnostics ------------------------------------------------------------------------ */
+.debug {
+  position: absolute; top: 3vh; right: 2.4vw; width: 280px; z-index: 6;
+  padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(16, 16, 18, 0.92); font-size: 0.8rem; color: var(--ink-2);
+}
+.debug h2 { margin: 0 0 0.6rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+.debug dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.8rem; margin: 0; }
+.debug dt { color: var(--ink-3); }
+.debug dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.debug-note { margin: 0.7rem 0 0; font-size: 0.7rem; color: var(--ink-3); }
+.setup-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.setup-row button, .setup-row select {
+  font: 500 0.78rem var(--font); color: var(--ink-2); background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.5em 0.95em; cursor: pointer;
+}
+.setup-row button:focus-visible, .setup-row select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lip-offset { display: grid; gap: 0.3rem; margin-top: 0.8rem; font-size: 0.78rem; color: var(--ink-3); }
+.lip-offset span { display: flex; justify-content: space-between; }
+.lip-offset output { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lip-offset input { width: 100%; accent-color: var(--accent); }
+
+/* ----- notices ---------------------------------------------------------------------------- */
+.notices { position: absolute; bottom: 22vh; left: 2.4vw; width: min(20vw, 19rem); overflow-wrap: anywhere; list-style: none; margin: 0; padding: 0; z-index: 12; }
+.notice {
+  margin: 0.4rem 0; padding: 0.55em 1.1em; border-radius: .6rem; font-size: clamp(.9rem, 1.1vw, 1.1rem);
+  background: rgba(30, 30, 32, 0.92); border: 1px solid var(--line); color: var(--ink-2);
+  animation: notice-in 250ms var(--ease);
+}
+.notice-error { color: var(--error); }
+@keyframes notice-in { from { opacity: 0; transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}

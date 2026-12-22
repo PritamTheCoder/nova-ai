@@ -1,0 +1,82 @@
+"""The /ws endpoint: binary frames carry audio, text frames carry validated JSON messages."""
+
+import logging
+from collections.abc import Callable, Mapping
+from typing import Final
+
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from pydantic import ValidationError
+
+from backend.conversation.orchestrator import Orchestrator, SendAudio, SendJson
+from backend.transport.messages import CLIENT_MESSAGE_ADAPTER
+
+logger = logging.getLogger(__name__)
+
+# 20 ms of 16 kHz PCM16 is 640 bytes; anything far larger is not a mic frame.
+MAX_AUDIO_FRAME_BYTES: Final = 32 * 1024
+
+type OrchestratorFactory = Callable[[SendJson, SendAudio], Orchestrator]
+
+
+def create_router(make_orchestrator: OrchestratorFactory) -> APIRouter:
+    router = APIRouter()
+
+    @router.websocket("/ws")
+    async def conversation_socket(websocket: WebSocket) -> None:  # pyright: ignore[reportUnusedFunction]
+        await websocket.accept()
+        is_open = True
+
+        async def send_json(message: Mapping[str, object]) -> None:
+            nonlocal is_open
+            if not is_open:
+                return
+            try:
+                await websocket.send_json(dict(message))
+            except (WebSocketDisconnect, RuntimeError):
+                is_open = False
+
+        async def send_audio(pcm: bytes) -> None:
+            nonlocal is_open
+            if not is_open:
+                return
+            try:
+                await websocket.send_bytes(pcm)
+            except (WebSocketDisconnect, RuntimeError):
+                is_open = False
+
+        orchestrator = make_orchestrator(send_json, send_audio)
+        logger.info("client connected", extra={"session_id": orchestrator.session_id})
+        try:
+            while True:
+                incoming = await websocket.receive()
+                if incoming["type"] == "websocket.disconnect":
+                    break
+                audio: bytes | None = incoming.get("bytes")
+                text: str | None = incoming.get("text")
+                if audio is not None:
+                    if len(audio) > MAX_AUDIO_FRAME_BYTES:
+                        await send_json(_notice("Ignored an oversized audio frame."))
+                        continue
+                    await orchestrator.handle_audio(audio)
+                elif text is not None:
+                    try:
+                        message = CLIENT_MESSAGE_ADAPTER.validate_json(text)
+                    except ValidationError as error:
+                        logger.warning(
+                            "invalid client message", extra={"errors": error.error_count()}
+                        )
+                        await send_json(_notice("Ignored an invalid message."))
+                        continue
+                    await orchestrator.handle_message(message)
+        except WebSocketDisconnect:
+            pass  # normal browser close
+        finally:
+            is_open = False
+            await orchestrator.close()
+            logger.info("client disconnected", extra={"session_id": orchestrator.session_id})
+
+    return router
+
+
+def _notice(message: str) -> dict[str, object]:
+    return {"type": "notice", "level": "warning", "message": message}

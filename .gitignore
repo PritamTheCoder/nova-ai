@@ -1,0 +1,27 @@
+# Secrets and local state
+.env
+data/
+*.db
+
+# Downloaded models (make install)
+models/
+
+# Python tooling
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Local working notes and agent/tool folders (kept out of the repository)
+docs/
+.impeccable/
+.claude/
+.superpowers/
+worktrees/
+VISION_PLAN.md
+
+# macOS
+.DS_Store
+
+# The presenter briefing is not published; the notes extracted from it are in knowledge/*.json
+knowledge/presentation.pdf

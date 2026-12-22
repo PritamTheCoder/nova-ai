@@ -1,0 +1,45 @@
+[project]
+name = "nova"
+version = "0.1.0"
+description = "NOVA — a real-time conversational AI colleague for live presentations"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic-settings",
+    "google-genai",
+    "httpx",
+]
+
+[project.optional-dependencies]
+# voice: the Kokoro voice that the Groq backup speaks with (any platform, used by Docker).
+voice = ["kokoro-onnx", "numpy"]
+# local: everything for fully offline mode and local camera vision (Apple Silicon only: MLX).
+local = ["mlx-vlm", "kokoro-onnx", "pywhispercpp", "numpy"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff", "pyright", "pypdf", "httpx"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC"]
+
+[tool.pyright]
+include = ["backend", "scripts", "tests"]
+strict = ["backend"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]

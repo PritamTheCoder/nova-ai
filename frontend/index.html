@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23f5f5f7%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+    {"imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/",
+      "talkinghead": "/vendor/talkinghead/talkinghead.mjs"
+    }}
+  </script>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <header class="status">
+      <p class="state-pill" id="state-pill" data-state="IDLE" aria-live="polite">Ready</p>
+      <p class="speaker" id="speaker"></p>
+    </header>
+
+    <section class="avatar" id="avatar" aria-label="NOVA, an AI-generated digital colleague"></section>
+
+    <section class="subtitles" id="subtitles" aria-live="polite">
+      <p class="subtitle-line" id="subtitle-user"><span class="who"></span><span class="said"></span></p>
+      <p class="subtitle-line" id="subtitle-nova"><span class="who"></span><span class="said"></span></p>
+    </section>
+
+    <figure class="camera" id="camera-card">
+      <video id="camera-video" muted playsinline aria-label="Participant camera preview"></video>
+      <figcaption class="camera-off" id="camera-off">Camera off</figcaption>
+      <canvas class="mic-level" id="mic-level" width="220" height="4" aria-hidden="true"></canvas>
+    </figure>
+
+    <p class="label-ai">AI-generated · live</p>
+
+    <p class="avatar-credit" id="avatar-credit" hidden>Avatar: Ready Player Me via TalkingHead (Mika Suominen), CC BY-NC 4.0</p>
+    <p class="avatar-loading" id="avatar-loading" role="status">Preparing avatar…</p>
+
+    <div class="start" id="start-overlay">
+      <button class="start-button" id="start-button" type="button">Start conversation</button>
+      <p class="start-hint" id="start-hint">Microphone access is requested when you start.</p>
+      <button class="start-secondary" id="start-voice-test" type="button">Test voice and lip sync first</button>
+    </div>
+
+    <form class="text-form" id="text-form" autocomplete="off">
+      <label class="visually-hidden" for="text-input">Type a message to NOVA</label>
+      <input id="text-input" type="text" maxlength="2000" placeholder="Type to talk to NOVA…">
+    </form>
+
+    <nav class="controls" id="controls" aria-label="Presenter controls" inert>
+      <button type="button" id="btn-mute" aria-pressed="false" aria-label="Mute microphone">Mute</button>
+      <label class="participant">
+        <span class="visually-hidden">Current participant</span>
+        <select id="participant-select" aria-label="Current participant"></select>
+      </label>
+      <button type="button" id="btn-camera" aria-pressed="false" aria-label="Turn camera on">Camera</button>
+      <button type="button" id="btn-reset" aria-label="Reset conversation">Reset</button>
+      <button type="button" id="btn-fullscreen" aria-label="Toggle fullscreen">Fullscreen</button>
+      <button type="button" id="btn-debug" aria-pressed="false" aria-label="Presenter setup and diagnostics">Setup</button>
+    </nav>
+
+    <aside class="debug" id="debug" hidden aria-label="Presenter setup and diagnostics">
+      <h2>Presenter setup</h2>
+      <div class="setup-row">
+        <label>
+          <span class="visually-hidden">Avatar</span>
+          <select id="avatar-select" aria-label="Avatar">
+            <option value="human">Avatar: Human</option>
+            <option value="capybara">Avatar: Capybara</option>
+          </select>
+        </label>
+        <button type="button" id="btn-mode" aria-label="Switch mode: realtime, Groq backup or offline">Realtime</button>
+        <button type="button" id="btn-voice-test" aria-label="Play a short voice and lip sync test">Test voice</button>
+      </div>
+      <h2>Diagnostics</h2>
+      <dl>
+        <dt>Session state</dt><dd id="dbg-state">—</dd>
+        <dt>Socket</dt><dd id="dbg-socket">—</dd>
+        <dt>Provider</dt><dd id="dbg-provider">—</dd>
+        <dt>ASR</dt><dd id="dbg-asr">—</dd>
+        <dt>Model response</dt><dd id="dbg-response">—</dd>
+        <dt>First audio</dt><dd id="dbg-first-audio">—</dd>
+        <dt>Total turn</dt><dd id="dbg-turn">—</dd>
+        <dt>Vision</dt><dd id="dbg-vision">—</dd>
+        <dt>Speaker delay</dt><dd id="dbg-output-delay">—</dd>
+      </dl>
+      <p class="debug-note">Latest · median of last 10 turns</p>
+      <label class="lip-offset" for="lip-offset">
+        <span>Lip offset <output id="lip-offset-value">0 ms</output></span>
+        <input id="lip-offset" type="range" min="-200" max="400" step="10" value="0"
+          aria-describedby="lip-offset-hint">
+      </label>
+      <p class="debug-note" id="lip-offset-hint">Use Test voice; drag right if lips move before the sound.</p>
+    </aside>
+
+    <ol class="notices" id="notices" aria-live="assertive"></ol>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

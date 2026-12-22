@@ -1,0 +1,4 @@
+[
+  {"subject_id": "psychological_ownership", "predicate": "supports", "object_id": "initiative", "source_ids": ["1"]},
+  {"subject_id": "accountability", "predicate": "requires", "object_id": "initiative", "source_ids": []}
+]

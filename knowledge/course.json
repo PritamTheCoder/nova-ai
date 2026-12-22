@@ -1,0 +1,1912 @@
+{
+  "note": "OB course notes for Pokhara University BCSIT MGT 322 Organizational Behavior, organised by the official syllabus (nine units). Each concept is an original plain-language summary citing the original work or the prescribed textbooks. Concepts named 'MGT 322 Unit ...' list each unit's official sub-topics; a few extra topics (power, politics, stress, emotional intelligence, OCB) go beyond the syllabus.",
+  "sources": [
+    {
+      "id": "c0",
+      "citation": "Pokhara University, Faculty of Management Studies. MGT 322 Organizational Behavior course syllabus, BCSIT Year III, Semester V (curriculum pages 137-139), as supplied by the course participant.",
+      "url": null
+    },
+    {
+      "id": "c1",
+      "citation": "Robbins, S. P., & Judge, T. A. Organizational Behavior. Pearson (standard OB textbook; recent editions).",
+      "url": null
+    },
+    {
+      "id": "c2",
+      "citation": "Maslow, A. H. (1943). A theory of human motivation. Psychological Review, 50(4), 370–396.",
+      "url": "https://doi.org/10.1037/h0054346"
+    },
+    {
+      "id": "c3",
+      "citation": "Herzberg, F., Mausner, B., & Snyderman, B. B. (1959). The Motivation to Work. Wiley.",
+      "url": null
+    },
+    {
+      "id": "c4",
+      "citation": "Vroom, V. H. (1964). Work and Motivation. Wiley.",
+      "url": null
+    },
+    {
+      "id": "c5",
+      "citation": "Adams, J. S. (1963). Toward an understanding of inequity. Journal of Abnormal and Social Psychology, 67(5), 422–436.",
+      "url": null
+    },
+    {
+      "id": "c6",
+      "citation": "Locke, E. A., & Latham, G. P. (1990). A Theory of Goal Setting and Task Performance. Prentice Hall.",
+      "url": null
+    },
+    {
+      "id": "c7",
+      "citation": "McGregor, D. (1960). The Human Side of Enterprise. McGraw-Hill.",
+      "url": null
+    },
+    {
+      "id": "c8",
+      "citation": "Tuckman, B. W. (1965). Developmental sequence in small groups. Psychological Bulletin, 63(6), 384–399; Tuckman, B. W., & Jensen, M. A. C. (1977), adding adjourning, Group & Organization Studies, 2(4), 419–427.",
+      "url": "https://doi.org/10.1037/h0022100"
+    },
+    {
+      "id": "c9",
+      "citation": "Lewin, K. (1947). Frontiers in group dynamics. Human Relations, 1(1), 5–41.",
+      "url": null
+    },
+    {
+      "id": "c10",
+      "citation": "Kelley, H. H. (1973). The processes of causal attribution. American Psychologist, 28(2), 107–128.",
+      "url": null
+    },
+    {
+      "id": "c11",
+      "citation": "Festinger, L. (1957). A Theory of Cognitive Dissonance. Stanford University Press.",
+      "url": null
+    },
+    {
+      "id": "c12",
+      "citation": "French, J. R. P., & Raven, B. (1959). The bases of social power. In D. Cartwright (Ed.), Studies in Social Power. University of Michigan.",
+      "url": null
+    },
+    {
+      "id": "c13",
+      "citation": "Thomas, K. W., & Kilmann, R. H. (1974). Thomas–Kilmann Conflict Mode Instrument. Xicom.",
+      "url": null
+    },
+    {
+      "id": "c14",
+      "citation": "Goleman, D. (1995). Emotional Intelligence. Bantam.",
+      "url": null
+    },
+    {
+      "id": "c15",
+      "citation": "Hackman, J. R., & Oldham, G. R. (1976). Motivation through the design of work: Test of a theory. Organizational Behavior and Human Performance, 16(2), 250–279.",
+      "url": null
+    },
+    {
+      "id": "c16",
+      "citation": "Schein, E. H. (1985). Organizational Culture and Leadership. Jossey-Bass.",
+      "url": null
+    },
+    {
+      "id": "c17",
+      "citation": "McCrae, R. R., & Costa, P. T. (1987). Validation of the five-factor model of personality across instruments and observers. Journal of Personality and Social Psychology, 52(1), 81–90.",
+      "url": null
+    },
+    {
+      "id": "c18",
+      "citation": "Fiedler, F. E. (1967). A Theory of Leadership Effectiveness. McGraw-Hill.",
+      "url": null
+    },
+    {
+      "id": "c19",
+      "citation": "Hersey, P., & Blanchard, K. H. (1969). Life cycle theory of leadership. Training and Development Journal, 23(5), 26–34.",
+      "url": null
+    },
+    {
+      "id": "c20",
+      "citation": "Bass, B. M. (1985). Leadership and Performance Beyond Expectations. Free Press; Burns, J. M. (1978). Leadership. Harper & Row.",
+      "url": null
+    },
+    {
+      "id": "c21",
+      "citation": "Janis, I. L. (1972). Victims of Groupthink. Houghton Mifflin.",
+      "url": null
+    },
+    {
+      "id": "c22",
+      "citation": "Kotter, J. P. (1996). Leading Change. Harvard Business School Press.",
+      "url": null
+    },
+    {
+      "id": "c23",
+      "citation": "Roethlisberger, F. J., & Dickson, W. J. (1939). Management and the Worker. Harvard University Press.",
+      "url": null
+    },
+    {
+      "id": "c24",
+      "citation": "McClelland, D. C. (1961). The Achieving Society. Van Nostrand.",
+      "url": null
+    },
+    {
+      "id": "c25",
+      "citation": "Alderfer, C. P. (1969). An empirical test of a new theory of human needs. Organizational Behavior and Human Performance, 4(2), 142–175.",
+      "url": null
+    },
+    {
+      "id": "c26",
+      "citation": "Deci, E. L., & Ryan, R. M. (1985). Intrinsic Motivation and Self-Determination in Human Behavior. Plenum.",
+      "url": null
+    },
+    {
+      "id": "c27",
+      "citation": "Latané, B., Williams, K., & Harkins, S. (1979). Many hands make light the work: The causes and consequences of social loafing. Journal of Personality and Social Psychology, 37(6), 822–832.",
+      "url": null
+    },
+    {
+      "id": "c28",
+      "citation": "House, R. J. (1971). A path-goal theory of leader effectiveness. Administrative Science Quarterly, 16(3), 321–339.",
+      "url": null
+    },
+    {
+      "id": "c29",
+      "citation": "Fisher, R., & Ury, W. (1981). Getting to Yes. Houghton Mifflin.",
+      "url": null
+    },
+    {
+      "id": "c30",
+      "citation": "Lazarus, R. S., & Folkman, S. (1984). Stress, Appraisal, and Coping. Springer.",
+      "url": null
+    },
+    {
+      "id": "c31",
+      "citation": "Simon, H. A. (1955). A behavioral model of rational choice. Quarterly Journal of Economics, 69(1), 99–118.",
+      "url": null
+    },
+    {
+      "id": "c32",
+      "citation": "Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124–1131.",
+      "url": null
+    },
+    {
+      "id": "c33",
+      "citation": "Shannon, C. E., & Weaver, W. (1949). The Mathematical Theory of Communication. University of Illinois Press.",
+      "url": null
+    },
+    {
+      "id": "c34",
+      "citation": "Greenleaf, R. K. (1977). Servant Leadership. Paulist Press.",
+      "url": null
+    },
+    {
+      "id": "c35",
+      "citation": "Skinner, B. F. (1953). Science and Human Behavior. Macmillan.",
+      "url": null
+    },
+    {
+      "id": "c36",
+      "citation": "Staw, B. M. (1976). Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action. Organizational Behavior and Human Performance, 16(1), 27–44.",
+      "url": null
+    },
+    {
+      "id": "c37",
+      "citation": "Ross, L. (1977). The intuitive psychologist and his shortcomings. Advances in Experimental Social Psychology, 10, 173–220.",
+      "url": null
+    },
+    {
+      "id": "c38",
+      "citation": "Organ, D. W. (1988). Organizational Citizenship Behavior: The Good Soldier Syndrome. Lexington Books.",
+      "url": null
+    },
+    {
+      "id": "c39",
+      "citation": "Davis, K., & Newstrom, J. W. Human Behavior at Work: Organizational Behavior. McGraw-Hill (models of OB: autocratic, custodial, supportive, collegial).",
+      "url": null
+    },
+    {
+      "id": "c40",
+      "citation": "Rokeach, M. (1973). The Nature of Human Values. Free Press.",
+      "url": null
+    },
+    {
+      "id": "c41",
+      "citation": "Cameron, K. S., & Quinn, R. E. (1999). Diagnosing and Changing Organizational Culture: Based on the Competing Values Framework. Addison-Wesley.",
+      "url": null
+    },
+    {
+      "id": "c42",
+      "citation": "Bridges, W. (1991). Managing Transitions: Making the Most of Change. Addison-Wesley.",
+      "url": null
+    },
+    {
+      "id": "c43",
+      "citation": "Nelson, D. L., & Quick, J. C. Organizational Behavior. Cengage Learning (MGT 322 prescribed textbook).",
+      "url": null
+    },
+    {
+      "id": "c44",
+      "citation": "Robbins, S. P. Essentials of Organizational Behavior. Pearson (MGT 322 reference book).",
+      "url": null
+    },
+    {
+      "id": "c45",
+      "citation": "Delbecq, A. L., Van de Ven, A. H., & Gustafson, D. H. (1975). Group Techniques for Program Planning: A Guide to Nominal Group and Delphi Processes. Scott, Foresman.",
+      "url": null
+    },
+    {
+      "id": "c46",
+      "citation": "Schwaber, K., & Sutherland, J. (2020). The Scrum Guide.",
+      "url": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+      "id": "c47",
+      "citation": "Burns, T., & Stalker, G. M. (1961). The Management of Innovation. Tavistock.",
+      "url": null
+    },
+    {
+      "id": "c48",
+      "citation": "Mintzberg, H. (1979). The Structuring of Organizations. Prentice-Hall.",
+      "url": null
+    }
+  ],
+  "concepts": [
+    {
+      "id": "mgt322_unit_1",
+      "name": "MGT 322 Unit I: Introduction to OB",
+      "aliases": [
+        "unit 1",
+        "unit one",
+        "chapter 1",
+        "introduction to ob"
+      ],
+      "summary": "Unit I of the official MGT 322 syllabus, about 6 teaching hours. Official sub-topics: 1.1 Definition, 1.2 Relevance in IT, 1.3 OB models. Objective: explain the scope and significance of OB, especially in tech firms, and describe OB models and their relevance to IT industries. In these notes: What OB is, its contributing disciplines, the Hawthorne studies, OB in IT companies, and the OB models (autocratic, custodial, supportive, collegial).",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_unit_2",
+      "name": "MGT 322 Unit II: Individual Behavior",
+      "aliases": [
+        "unit 2",
+        "unit two",
+        "chapter 2",
+        "individual behavior",
+        "unit ii"
+      ],
+      "summary": "Unit II of the official MGT 322 syllabus, about 6 teaching hours. Official sub-topics: 2.1 Personality, 2.2 Perception, 2.3 Learning, 2.4 Attitudes, 2.5 Values. Objective: analyse how personality, perception, learning, attitudes and values influence individual behaviour in a tech-based organization. In these notes: Big Five and MBTI, perception and attribution, learning and reinforcement, attitudes and cognitive dissonance, and terminal versus instrumental values.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_unit_3",
+      "name": "MGT 322 Unit III: Motivation",
+      "aliases": [
+        "unit 3",
+        "unit three",
+        "chapter 3",
+        "motivation",
+        "unit iii"
+      ],
+      "summary": "Unit III of the official MGT 322 syllabus, about 6 teaching hours. Official sub-topics: 3.1 Theories (Maslow, Herzberg, Vroom, McClelland), 3.2 Application in tech environments. Objective: apply key motivation theories to understand how IT employees can be driven towards high performance and job satisfaction. In these notes: The four named theories, plus related ones from the textbook (ERG, Theory X and Y, equity, goal setting, self-determination, job characteristics) and how they apply to developers.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_unit_4",
+      "name": "MGT 322 Unit IV: Group Dynamics",
+      "aliases": [
+        "unit 4",
+        "unit four",
+        "chapter 4",
+        "group dynamics",
+        "unit iv"
+      ],
+      "summary": "Unit IV of the official MGT 322 syllabus, about 6 teaching hours. Official sub-topics: 4.1 Teams, 4.2 Group formation, 4.3 Norms, 4.4 Cohesion, 4.5 Decision-making. Objective: examine group development, team processes and dynamics within programming teams and project-based environments. In these notes: Groups versus teams, Tuckman's stages, norms and cohesion, groupthink and social loafing, and group decision-making techniques.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_unit_5",
+      "name": "MGT 322 Unit V: Leadership",
+      "aliases": [
+        "unit 5",
+        "unit five",
+        "chapter 5",
+        "leadership",
+        "unit v"
+      ],
+      "summary": "Unit V of the official MGT 322 syllabus, about 6 teaching hours. Official sub-topics: 5.1 Leadership theories (Trait, Behavioral, Contingency, Transformational), 5.2 Relevance in software teams. Objective: evaluate leadership styles and their application in software development and agile team leadership. In these notes: Trait and behavioural theories, contingency theories (Fiedler, Hersey-Blanchard, path-goal), transformational leadership, and leading agile software teams.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_unit_6",
+      "name": "MGT 322 Unit VI: Communication",
+      "aliases": [
+        "unit 6",
+        "unit six",
+        "chapter 6",
+        "communication",
+        "unit vi"
+      ],
+      "summary": "Unit VI of the official MGT 322 syllabus, about 6 teaching hours. Official sub-topics: 6.1 Barriers, 6.2 Effective IT communication, 6.3 Virtual teams. Objective: identify communication barriers and implement effective communication strategies in tech-based and virtual work settings. In these notes: The communication process, barriers, effective communication in IT work, and virtual teams.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_unit_7",
+      "name": "MGT 322 Unit VII: Conflict and Negotiation",
+      "aliases": [
+        "unit 7",
+        "unit seven",
+        "chapter 7",
+        "conflict and negotiation",
+        "unit vii"
+      ],
+      "summary": "Unit VII of the official MGT 322 syllabus, about 4 teaching hours. Official sub-topics: 7.1 Types of conflict, 7.2 Resolution techniques, 7.3 Negotiation process. Objective: recognise sources of workplace conflict in IT settings and use negotiation techniques to manage and resolve it. In these notes: Types of conflict (task, relationship, process; functional and dysfunctional), the Thomas-Kilmann handling styles, and the negotiation process.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_unit_8",
+      "name": "MGT 322 Unit VIII: Organizational Culture & Structure",
+      "aliases": [
+        "unit 8",
+        "unit eight",
+        "chapter 8",
+        "organizational culture & structure",
+        "unit viii"
+      ],
+      "summary": "Unit VIII of the official MGT 322 syllabus, about 4 teaching hours. Official sub-topics: 8.1 Types, 8.2 Role in innovation, 8.3 Cultural change in IT firms. Objective: understand types of organizational culture and structure and assess their impact on performance, innovation and job satisfaction in IT organizations. In these notes: Schein's levels of culture, culture types (clan, adhocracy, market, hierarchy), structure types, culture and innovation, and changing culture in IT firms.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_unit_9",
+      "name": "MGT 322 Unit IX: Organizational Change & Development",
+      "aliases": [
+        "unit 9",
+        "unit nine",
+        "chapter 9",
+        "organizational change & development",
+        "unit ix"
+      ],
+      "summary": "Unit IX of the official MGT 322 syllabus, about 4 teaching hours. Official sub-topics: 9.1 Change models (Lewin, Kotter), 9.2 Resistance, 9.3 Managing transitions. Objective: understand change models and form strategies to manage resistance and implement change in tech startups or companies. In these notes: Lewin's three steps, Kotter's eight steps, resistance to change and how to reduce it, and Bridges' transition model.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "ob_course_outline",
+      "name": "OB course outline",
+      "aliases": [
+        "syllabus",
+        "mgt 322",
+        "course outline",
+        "units",
+        "organizational behavior course",
+        "ob syllabus",
+        "course structure",
+        "official syllabus"
+      ],
+      "summary": "MGT 322 Organizational Behavior is a 3-credit theory course in Year III, Semester V of Pokhara University's BCSIT (Faculty of Management Studies), 48 teaching hours. Its nine units: I Introduction to OB (6 hours); II Individual Behavior (6); III Motivation (6); IV Group Dynamics (6); V Leadership (6); VI Communication (6); VII Conflict and Negotiation (4); VIII Organizational Culture and Structure (4); IX Organizational Change and Development (4). The course description: how individuals and groups behave in IT-based organizations and how that affects performance, innovation and culture. Teaching methods: interactive lectures, case studies (especially tech and startup firms), group discussions and presentations, and team games, role plays and behaviour simulations.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "organizational_behavior",
+      "name": "Organizational behavior",
+      "aliases": [
+        "ob",
+        "what is ob",
+        "definition of organizational behavior",
+        "ob meaning"
+      ],
+      "summary": "Organizational behavior is the study of how individuals, groups and structures affect behaviour inside organizations, so that knowledge can be used to make organizations more effective. It works at three levels: the individual, the group and the organization system. It replaces intuition with systematic study. Example: instead of assuming developers leave a Kathmandu software company for pay, OB looks at evidence such as job design, leadership and culture. Check question: name the three levels of analysis in OB.",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "ob_contributing_disciplines",
+      "name": "Disciplines that contribute to OB",
+      "aliases": [
+        "contributing disciplines",
+        "psychology sociology anthropology",
+        "foundations of ob"
+      ],
+      "summary": "OB borrows from psychology (individual behaviour: learning, personality, motivation), social psychology (how people influence each other: attitudes, group decisions), sociology (groups, structure, culture, power) and anthropology (societies and cultural differences across countries). Example: understanding a remote team split between Nepal and the US needs anthropology's view of culture as well as psychology's view of motivation. Check question: which discipline studies how people influence one another?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "ob_challenges",
+      "name": "Challenges and opportunities for OB",
+      "aliases": [
+        "ob challenges",
+        "workforce diversity",
+        "gig economy",
+        "globalization",
+        "ai at work"
+      ],
+      "summary": "Today's managers face workforce diversity, globalization, remote and hybrid work, the gig economy, rapid technological change including AI, ethical dilemmas and the need for continuous innovation. Each challenge is also an opportunity: diverse teams can make better decisions, and AI can take routine work so people focus on judgment. Example: a Nepali IT company serving foreign clients must manage cultural differences and time zones. Check question: give one way AI changes the job of a manager.",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "hawthorne_studies",
+      "name": "Hawthorne studies",
+      "aliases": [
+        "hawthorne effect",
+        "elton mayo",
+        "human relations movement"
+      ],
+      "summary": "The Hawthorne studies (Western Electric, 1924–1932, reported by Roethlisberger and Dickson in 1939) began as experiments on lighting and productivity and found that social factors such as attention, group norms and feeling valued affected output. They started the human relations movement in management. The 'Hawthorne effect' means people change behaviour because they know they are being observed. Check question: why did productivity rise even when lighting got worse?",
+      "source_ids": [
+        "c23",
+        "c1"
+      ]
+    },
+    {
+      "id": "big_five",
+      "name": "Big Five personality traits",
+      "aliases": [
+        "five factor model",
+        "ocean",
+        "personality traits",
+        "personality",
+        "conscientiousness",
+        "extraversion",
+        "agreeableness",
+        "neuroticism",
+        "openness"
+      ],
+      "summary": "The Big Five (five-factor) model describes personality with five broad traits: openness to experience, conscientiousness, extraversion, agreeableness and emotional stability (the opposite of neuroticism). Conscientiousness is the most consistent predictor of job performance across jobs. Example: a highly conscientious developer plans, tests and meets deadlines; a highly open one enjoys trying new frameworks. Check question: which Big Five trait best predicts job performance across most jobs?",
+      "source_ids": [
+        "c17",
+        "c1"
+      ]
+    },
+    {
+      "id": "mbti",
+      "name": "Myers-Briggs Type Indicator",
+      "aliases": [
+        "mbti",
+        "myers briggs",
+        "personality types",
+        "16 personalities"
+      ],
+      "summary": "The MBTI sorts people into 16 types using four pairs: extraversion or introversion, sensing or intuition, thinking or feeling, judging or perceiving. It is very popular for self-awareness and team discussions, but the evidence that it predicts job performance is weak, so it should not be used for hiring decisions. The Big Five has stronger research support. Check question: why should a company not hire people based on MBTI type?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "perception",
+      "name": "Perception",
+      "aliases": [
+        "perception",
+        "perceptual shortcuts",
+        "halo effect",
+        "stereotyping",
+        "selective perception",
+        "contrast effect"
+      ],
+      "summary": "Perception is how people organize and interpret what they sense to give meaning to their environment; behaviour is based on perceived reality, not reality itself. Common shortcuts cause errors: selective perception (seeing what fits our interests), the halo effect (one trait colours the whole impression), contrast effects (judging someone against the person before them) and stereotyping (judging by group membership). Example: an interviewer who rates a candidate highly overall because they went to a famous college shows the halo effect. Check question: what is the halo effect?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "attribution_theory",
+      "name": "Attribution theory",
+      "aliases": [
+        "attribution",
+        "kelley",
+        "internal external causes",
+        "distinctiveness consensus consistency"
+      ],
+      "summary": "Attribution theory explains how we decide whether someone's behaviour has internal causes (their ability or effort) or external causes (the situation). Kelley proposed three cues: distinctiveness (does the person act this way in other situations?), consensus (do others act the same way in this situation?) and consistency (does the person act this way over time?). Example: if only one teammate misses the deadline, low consensus suggests an internal cause. Check question: which cue asks whether other people behave the same way?",
+      "source_ids": [
+        "c10",
+        "c1"
+      ]
+    },
+    {
+      "id": "fundamental_attribution_error",
+      "name": "Fundamental attribution error and self-serving bias",
+      "aliases": [
+        "fundamental attribution error",
+        "self-serving bias",
+        "attribution error"
+      ],
+      "summary": "The fundamental attribution error is our tendency to underestimate the situation and overestimate personal factors when judging others' behaviour. The self-serving bias is our tendency to credit our successes to ourselves and blame failures on outside factors. Example: a manager blames a developer's late delivery on laziness when the real cause was unclear requirements from the client. Check question: how could a team lead avoid the fundamental attribution error in a performance review?",
+      "source_ids": [
+        "c37",
+        "c1"
+      ]
+    },
+    {
+      "id": "attitudes",
+      "name": "Attitudes and job satisfaction",
+      "aliases": [
+        "attitudes",
+        "job satisfaction",
+        "organizational commitment",
+        "employee engagement",
+        "components of attitude"
+      ],
+      "summary": "An attitude is an evaluative statement about something, with three components: cognitive (a belief), affective (a feeling) and behavioural (an intention to act). Key job attitudes are job satisfaction, organizational commitment, perceived organizational support and employee engagement. Satisfied employees tend to perform better, stay longer and help others. Example: 'my manager ignores my ideas' (belief), 'I feel frustrated' (feeling), 'I will look for another job' (intention). Check question: name the three components of an attitude.",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "cognitive_dissonance",
+      "name": "Cognitive dissonance",
+      "aliases": [
+        "cognitive dissonance",
+        "festinger",
+        "dissonance"
+      ],
+      "summary": "Cognitive dissonance is the discomfort we feel when our attitudes and behaviour, or two attitudes, are inconsistent. Festinger proposed that people try to reduce it by changing an attitude, changing the behaviour, or adding a justification. Example: a student who values honesty but copies an assignment may tell themselves 'everyone does it' to reduce dissonance. Check question: give two ways a person can reduce cognitive dissonance.",
+      "source_ids": [
+        "c11",
+        "c1"
+      ]
+    },
+    {
+      "id": "emotional_intelligence",
+      "name": "Emotional intelligence",
+      "aliases": [
+        "emotional intelligence",
+        "ei",
+        "eq",
+        "goleman",
+        "emotions at work",
+        "emotional labor"
+      ],
+      "summary": "Emotional intelligence is the ability to perceive emotions in yourself and others, understand their meaning and manage them. Goleman popularized five parts: self-awareness, self-management, motivation, empathy and social skills. Emotions matter at work: emotional labour is the effort of showing required emotions, such as staying calm with an angry client. Example: a team lead who notices a quiet teammate is stressed before a release and checks in is using empathy. Check question: which part of emotional intelligence is about understanding other people's feelings?",
+      "source_ids": [
+        "c14",
+        "c1"
+      ]
+    },
+    {
+      "id": "learning_reinforcement",
+      "name": "Learning and reinforcement",
+      "aliases": [
+        "learning",
+        "operant conditioning",
+        "reinforcement",
+        "skinner",
+        "positive reinforcement",
+        "punishment",
+        "extinction"
+      ],
+      "summary": "Learning is a relatively permanent change in behaviour that comes from experience. In operant conditioning (Skinner), behaviour that is reinforced is repeated: positive reinforcement adds something pleasant, negative reinforcement removes something unpleasant, punishment adds an unpleasant result, and extinction removes reinforcement so the behaviour fades. Social learning adds that we also learn by watching others. Example: praising a developer in standup for good code reviews makes more good reviews likely. Check question: what is the difference between negative reinforcement and punishment?",
+      "source_ids": [
+        "c35",
+        "c1"
+      ]
+    },
+    {
+      "id": "decision_making",
+      "name": "Decision making and bounded rationality",
+      "aliases": [
+        "decision making",
+        "bounded rationality",
+        "satisficing",
+        "rational decision making",
+        "simon"
+      ],
+      "summary": "The rational model says decision makers define the problem, list criteria, weigh options and choose the best. Simon argued that real people have bounded rationality: limited information, time and brainpower, so they satisfice, choosing the first option that is good enough. Intuition, built from experience, also plays a real role. Example: a startup choosing a cloud provider may pick the first one that meets its budget rather than comparing every option. Check question: what does satisficing mean?",
+      "source_ids": [
+        "c31",
+        "c1"
+      ]
+    },
+    {
+      "id": "decision_biases",
+      "name": "Decision-making biases",
+      "aliases": [
+        "biases",
+        "anchoring",
+        "confirmation bias",
+        "availability bias",
+        "escalation of commitment",
+        "overconfidence",
+        "heuristics"
+      ],
+      "summary": "Shortcuts lead to predictable errors: anchoring (fixating on the first number heard), confirmation bias (seeking only evidence that agrees with us), availability bias (judging by what comes easily to mind), overconfidence, and escalation of commitment (continuing a failing course because of what was already invested). Tversky and Kahneman described these heuristics. Example: continuing a failing app project because the team already spent six months on it is escalation of commitment. Check question: what is escalation of commitment?",
+      "source_ids": [
+        "c32",
+        "c36",
+        "c1"
+      ]
+    },
+    {
+      "id": "ocb",
+      "name": "Organizational citizenship behavior",
+      "aliases": [
+        "ocb",
+        "citizenship behavior",
+        "discretionary behavior",
+        "extra role behavior"
+      ],
+      "summary": "Organizational citizenship behaviour is voluntary behaviour that is not part of formal job requirements but helps the organization work well, such as helping a new colleague, speaking positively about the team or volunteering for extra tasks. Organ described it in 1988. Example: a developer who documents a tricky setup so new interns can start faster shows OCB. Check question: give one example of OCB in a student project team.",
+      "source_ids": [
+        "c38",
+        "c1"
+      ]
+    },
+    {
+      "id": "ob_motivation",
+      "name": "Motivation in OB",
+      "aliases": [
+        "motivation",
+        "what is motivation",
+        "intensity direction persistence"
+      ],
+      "summary": "Motivation is the set of processes that account for a person's intensity, direction and persistence of effort toward a goal. Intensity is how hard someone tries, direction is whether the effort goes toward useful goals, and persistence is how long they keep trying. Theories are grouped into content theories (what motivates: needs) and process theories (how motivation works: expectations, fairness, goals). Check question: name the three elements of motivation.",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "maslow",
+      "name": "Maslow's hierarchy of needs",
+      "aliases": [
+        "maslow",
+        "hierarchy of needs",
+        "self-actualization",
+        "need hierarchy"
+      ],
+      "summary": "Maslow proposed five levels of needs: physiological, safety, social (belonging), esteem and self-actualization. Lower needs must be substantially satisfied before higher needs motivate. The theory is intuitive and widely taught, but research gives it little support for a strict order. Example: a fresh graduate worried about rent (safety) may value a stable salary over an exciting but risky startup role. Check question: which need sits at the top of Maslow's hierarchy?",
+      "source_ids": [
+        "c2",
+        "c1"
+      ]
+    },
+    {
+      "id": "erg_theory",
+      "name": "ERG theory",
+      "aliases": [
+        "erg",
+        "alderfer",
+        "existence relatedness growth"
+      ],
+      "summary": "Alderfer's ERG theory condenses Maslow's five levels into three: existence, relatedness and growth. Unlike Maslow, more than one need can be active at once, and if a higher need is frustrated, people may regress and focus more on a lower need (frustration-regression). Example: an employee blocked from promotion (growth) may focus more on pay and benefits (existence). Check question: what is the frustration-regression idea?",
+      "source_ids": [
+        "c25",
+        "c1"
+      ]
+    },
+    {
+      "id": "herzberg",
+      "name": "Herzberg's two-factor theory",
+      "aliases": [
+        "herzberg",
+        "two factor theory",
+        "motivation hygiene theory",
+        "hygiene factors",
+        "motivators"
+      ],
+      "summary": "Herzberg separated hygiene factors (pay, company policy, working conditions, supervision, relations with co-workers) from motivators (achievement, recognition, the work itself, responsibility, growth). Fixing hygiene factors removes dissatisfaction but does not create satisfaction; motivators create satisfaction. Example: a pay rise stops complaints, but interesting projects and recognition make developers want to give their best. Check question: is salary a hygiene factor or a motivator in Herzberg's theory?",
+      "source_ids": [
+        "c3",
+        "c1"
+      ]
+    },
+    {
+      "id": "mcclelland",
+      "name": "McClelland's theory of needs",
+      "aliases": [
+        "mcclelland",
+        "need for achievement",
+        "need for power",
+        "need for affiliation",
+        "nach"
+      ],
+      "summary": "McClelland described three learned needs: achievement (to excel and meet challenging standards), power (to influence others) and affiliation (to have close, friendly relationships). High achievers prefer moderately difficult tasks with personal responsibility and quick feedback. Good managers often have high power and lower affiliation needs. Example: a student who volunteers to lead the hardest module of a group project may have a high need for achievement. Check question: which need is strongest in someone who wants tasks with quick feedback and personal responsibility?",
+      "source_ids": [
+        "c24",
+        "c1"
+      ]
+    },
+    {
+      "id": "theory_x_y",
+      "name": "Theory X and Theory Y",
+      "aliases": [
+        "theory x",
+        "theory y",
+        "mcgregor"
+      ],
+      "summary": "McGregor described two sets of manager assumptions. Theory X assumes people dislike work, avoid responsibility and must be controlled. Theory Y assumes people can enjoy work, seek responsibility and exercise self-direction. These assumptions shape management style and can become self-fulfilling. Example: a manager who tracks every minute of remote developers acts on Theory X; one who sets goals and trusts the team acts on Theory Y. Check question: which theory assumes employees can be self-directed?",
+      "source_ids": [
+        "c7",
+        "c1"
+      ]
+    },
+    {
+      "id": "self_determination_theory",
+      "name": "Self-determination theory",
+      "aliases": [
+        "self determination theory",
+        "intrinsic motivation",
+        "extrinsic motivation",
+        "autonomy competence relatedness"
+      ],
+      "summary": "Self-determination theory (Deci and Ryan) says people are more motivated when three needs are met: autonomy (choice over their work), competence (feeling capable) and relatedness (connection with others). It distinguishes intrinsic motivation (doing something because it is interesting) from extrinsic motivation (rewards or pressure), and warns that tightly controlling rewards can weaken intrinsic interest. Example: letting developers choose how to solve a problem supports autonomy. Check question: name the three needs in self-determination theory.",
+      "source_ids": [
+        "c26",
+        "c1"
+      ]
+    },
+    {
+      "id": "expectancy_theory",
+      "name": "Expectancy theory",
+      "aliases": [
+        "vroom",
+        "expectancy",
+        "instrumentality",
+        "valence",
+        "vie theory"
+      ],
+      "summary": "Vroom's expectancy theory says motivation depends on three beliefs: expectancy (if I try, I can perform), instrumentality (if I perform, I will be rewarded) and valence (I value that reward). If any one is near zero, motivation drops. Example: interns will not push for top code quality if they believe reviews are random (low instrumentality) or the reward is something they do not care about (low valence). Check question: what does instrumentality mean in expectancy theory?",
+      "source_ids": [
+        "c4",
+        "c1"
+      ]
+    },
+    {
+      "id": "equity_theory",
+      "name": "Equity theory",
+      "aliases": [
+        "equity theory",
+        "adams",
+        "fairness",
+        "organizational justice",
+        "distributive justice",
+        "procedural justice"
+      ],
+      "summary": "Adams's equity theory says people compare their ratio of outcomes (pay, recognition) to inputs (effort, skills) with others' ratios. If they feel under-rewarded they may reduce effort, ask for more, distort perceptions or leave. Organizational justice extends this: distributive justice (fair outcomes), procedural justice (fair processes) and interactional justice (respectful treatment). Example: a developer who learns a newer colleague with less experience earns more may reduce effort. Check question: what is procedural justice?",
+      "source_ids": [
+        "c5",
+        "c1"
+      ]
+    },
+    {
+      "id": "goal_setting_theory",
+      "name": "Goal-setting theory",
+      "aliases": [
+        "goal setting",
+        "locke",
+        "smart goals",
+        "specific difficult goals"
+      ],
+      "summary": "Locke and Latham showed that specific, difficult goals with feedback lead to higher performance than vague goals like 'do your best', as long as people accept the goal and have the ability. Commitment, feedback and task complexity moderate the effect. SMART goals (specific, measurable, achievable, relevant, time-bound) apply the idea. Example: 'reduce page load time to under two seconds by Friday' motivates more than 'make the site faster'. Check question: why do specific goals work better than 'do your best'?",
+      "source_ids": [
+        "c6",
+        "c1"
+      ]
+    },
+    {
+      "id": "job_characteristics_model",
+      "name": "Job characteristics model",
+      "aliases": [
+        "job characteristics model",
+        "hackman oldham",
+        "job design",
+        "skill variety",
+        "task identity",
+        "task significance",
+        "autonomy",
+        "feedback",
+        "job enrichment"
+      ],
+      "summary": "Hackman and Oldham proposed that five core job dimensions make work motivating: skill variety, task identity (doing a whole piece of work), task significance, autonomy and feedback. These create experienced meaningfulness, responsibility and knowledge of results, which raise motivation and satisfaction. Job enrichment, rotation and enlargement apply it. Example: letting a developer own a feature from design to release increases task identity and autonomy. Check question: name the five core job dimensions.",
+      "source_ids": [
+        "c15",
+        "c1"
+      ]
+    },
+    {
+      "id": "group_vs_team",
+      "name": "Groups and teams",
+      "aliases": [
+        "group",
+        "team",
+        "work group vs work team",
+        "formal informal groups",
+        "types of teams",
+        "cross functional team",
+        "virtual team"
+      ],
+      "summary": "A group is two or more people who interact to share information and make decisions; a team creates positive synergy through coordinated effort, with shared accountability and complementary skills. Groups can be formal (set by the organization) or informal (friendships). Team types include problem-solving, self-managed, cross-functional and virtual teams. Example: a Scrum team with a developer, tester and designer is a cross-functional team. Check question: what makes a team different from a group?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "tuckman",
+      "name": "Tuckman's stages of group development",
+      "aliases": [
+        "tuckman",
+        "forming storming norming performing adjourning",
+        "stages of group development",
+        "group development"
+      ],
+      "summary": "Tuckman described groups moving through forming (uncertainty, getting to know each other), storming (conflict over roles and control), norming (cohesion and shared norms), performing (focus on the task), and, added later with Jensen, adjourning (wrapping up). Not every group follows the order exactly. Example: a new final-year project group argues about who leads (storming) before agreeing on roles and a weekly meeting (norming). Check question: in which stage do groups argue over roles and control?",
+      "source_ids": [
+        "c8",
+        "c1"
+      ]
+    },
+    {
+      "id": "group_properties",
+      "name": "Group roles, norms and cohesiveness",
+      "aliases": [
+        "roles",
+        "norms",
+        "cohesiveness",
+        "status",
+        "conformity",
+        "group size"
+      ],
+      "summary": "Groups shape behaviour through roles (expected behaviour for a position), norms (shared standards such as how quickly to reply on chat), status (rank within the group), size and cohesiveness (how much members are attracted to the group). High cohesiveness raises productivity only when performance norms are also high; with low norms it can lower output. Example: a cohesive team whose norm is 'ship on time' performs well. Check question: when can high cohesiveness hurt productivity?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "groupthink",
+      "name": "Groupthink",
+      "aliases": [
+        "groupthink",
+        "janis",
+        "group decision making",
+        "groupshift"
+      ],
+      "summary": "Groupthink (Janis) happens when the wish for agreement overrides realistic evaluation of alternatives. Signs include an illusion of invulnerability, pressure on dissenters, self-censorship and an illusion of unanimity. Remedies: invite criticism, assign a devil's advocate, bring in outsiders and have the leader speak last. Example: a team that ignores a tester's warning because everyone wants to launch on time. Check question: name one way to prevent groupthink.",
+      "source_ids": [
+        "c21",
+        "c1"
+      ]
+    },
+    {
+      "id": "social_loafing",
+      "name": "Social loafing",
+      "aliases": [
+        "social loafing",
+        "free rider",
+        "ringelmann"
+      ],
+      "summary": "Social loafing is the tendency to put in less effort when working in a group than alone, often because individual contributions are hard to see. Latané and colleagues showed people clap and shout less loudly in groups. Remedies: make individual contributions visible, keep groups small, set clear goals and peer evaluation. Example: one member of a five-person assignment group who contributes nothing is social loafing. Check question: how can a teacher reduce social loafing in group projects?",
+      "source_ids": [
+        "c27",
+        "c1"
+      ]
+    },
+    {
+      "id": "communication_process",
+      "name": "Communication process",
+      "aliases": [
+        "communication",
+        "communication process",
+        "sender receiver",
+        "encoding decoding",
+        "noise",
+        "feedback loop",
+        "channel"
+      ],
+      "summary": "Communication is the transfer and understanding of meaning. The basic model, building on Shannon and Weaver, is: a sender encodes a message, sends it through a channel, the receiver decodes it, and feedback shows whether it was understood; noise can distort any step. Communication flows downward, upward and laterally, through formal channels and the informal grapevine. Example: a vague Jira ticket is a poorly encoded message that the developer decodes differently. Check question: what is noise in the communication process?",
+      "source_ids": [
+        "c33",
+        "c1"
+      ]
+    },
+    {
+      "id": "communication_barriers",
+      "name": "Barriers to effective communication",
+      "aliases": [
+        "barriers to communication",
+        "filtering",
+        "information overload",
+        "language",
+        "channel richness",
+        "grapevine"
+      ],
+      "summary": "Common barriers include filtering (shaping information to look good to the receiver), selective perception, information overload, emotions, language and jargon, silence, communication apprehension, and lying. Choosing the right channel matters: rich channels such as face-to-face talk suit complex or sensitive messages, while lean channels such as email suit routine ones. Example: announcing layoffs by group email uses too lean a channel. Check question: what is filtering?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "leadership_trait_behavior",
+      "name": "Trait and behavioural theories of leadership",
+      "aliases": [
+        "trait theory",
+        "behavioral theory",
+        "ohio state",
+        "initiating structure",
+        "consideration",
+        "leader traits"
+      ],
+      "summary": "Trait theories look for personal qualities of leaders; extraversion, conscientiousness, openness and emotional intelligence relate to leadership emergence, but traits alone do not guarantee effectiveness. Behavioural theories focus on what leaders do; the Ohio State studies found two dimensions: initiating structure (organizing tasks and roles) and consideration (trust, respect and care for followers). Example: a team lead who sets clear sprint goals and also checks on team well-being is high on both. Check question: what are the two Ohio State leadership dimensions?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "contingency_leadership",
+      "name": "Contingency theories of leadership",
+      "aliases": [
+        "fiedler",
+        "contingency theory",
+        "situational leadership",
+        "hersey blanchard",
+        "path goal theory",
+        "lpc"
+      ],
+      "summary": "Contingency theories say effective leadership depends on the situation. Fiedler matched task- or relationship-oriented leaders to situations defined by leader-member relations, task structure and position power. Hersey and Blanchard's situational leadership adjusts telling, selling, participating or delegating to followers' readiness. House's path-goal theory says leaders clarify the path to goals and remove obstacles. Example: guide a new intern closely, but delegate to an experienced senior developer. Check question: in situational leadership, which style suits highly able and willing followers?",
+      "source_ids": [
+        "c18",
+        "c19",
+        "c28",
+        "c1"
+      ]
+    },
+    {
+      "id": "transformational_leadership",
+      "name": "Transformational leadership",
+      "aliases": [
+        "transformational leadership",
+        "transactional leadership",
+        "bass",
+        "burns",
+        "charismatic leadership",
+        "four is"
+      ],
+      "summary": "Transactional leaders guide followers through clear roles and rewards in exchange for performance. Transformational leaders (Burns, Bass) inspire followers to go beyond self-interest through idealized influence, inspirational motivation, intellectual stimulation and individualized consideration. The two are complementary: good leaders do both. Example: a founder who shares a vision of building software that helps Nepali farmers, challenges the team to think differently and mentors each member is transformational. Check question: name the four components of transformational leadership.",
+      "source_ids": [
+        "c20",
+        "c1"
+      ]
+    },
+    {
+      "id": "servant_authentic_leadership",
+      "name": "Servant and authentic leadership",
+      "aliases": [
+        "servant leadership",
+        "authentic leadership",
+        "ethical leadership",
+        "greenleaf"
+      ],
+      "summary": "Servant leaders (Greenleaf) put followers' growth and well-being first, listening, empowering and helping others succeed. Authentic leaders know who they are, act on their values openly and build trust. Ethical leadership emphasizes doing the right thing and modelling integrity. Example: a project lead who takes blame publicly for a failed release and credits the team for successes. Check question: what does a servant leader prioritize?",
+      "source_ids": [
+        "c34",
+        "c1"
+      ]
+    },
+    {
+      "id": "power_bases",
+      "name": "Bases of power",
+      "aliases": [
+        "power",
+        "bases of power",
+        "french and raven",
+        "legitimate power",
+        "expert power",
+        "referent power",
+        "coercive power",
+        "reward power"
+      ],
+      "summary": "Power is the capacity to influence others' behaviour. French and Raven described formal power (coercive, reward and legitimate power, which come from position) and personal power (expert power from skills and referent power from being admired). Personal power is more strongly linked to commitment; coercive power often brings resistance. Example: the senior developer everyone asks for advice has expert power without any formal title. Check question: which base of power comes from being admired and liked?",
+      "source_ids": [
+        "c12",
+        "c1"
+      ]
+    },
+    {
+      "id": "organizational_politics",
+      "name": "Organizational politics and influence tactics",
+      "aliases": [
+        "politics",
+        "organizational politics",
+        "influence tactics",
+        "impression management",
+        "political behavior"
+      ],
+      "summary": "Political behaviour is activity outside a formal role that tries to influence the distribution of advantages in an organization. Influence tactics include rational persuasion, inspirational appeals and consultation (generally most effective), and pressure (least effective). Politics increases when resources are scarce, roles are unclear and performance measures are subjective. Impression management is trying to control how others see us. Check question: which influence tactic is usually most effective?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "conflict",
+      "name": "Conflict",
+      "aliases": [
+        "conflict",
+        "views of conflict",
+        "functional conflict",
+        "dysfunctional conflict",
+        "task conflict",
+        "relationship conflict",
+        "process conflict",
+        "types of conflict"
+      ],
+      "summary": "Conflict starts when one party perceives that another has negatively affected, or is about to affect, something it cares about. The traditional view saw all conflict as bad; the interactionist view says some conflict is functional and improves decisions. Task conflict at low to moderate levels can help, process conflict should stay low, and relationship conflict is almost always harmful. Example: debating two database designs is task conflict; personal insults are relationship conflict. Check question: which type of conflict is almost always dysfunctional?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "conflict_handling_styles",
+      "name": "Conflict handling styles",
+      "aliases": [
+        "thomas kilmann",
+        "conflict modes",
+        "competing",
+        "collaborating",
+        "compromising",
+        "avoiding",
+        "accommodating",
+        "conflict styles"
+      ],
+      "summary": "Thomas and Kilmann described five ways to handle conflict along two dimensions, assertiveness (meeting your own concerns) and cooperativeness (meeting the other's concerns): competing (assertive, uncooperative), collaborating (both high: win-win), avoiding (both low), accommodating (cooperative, unassertive) and compromising (in the middle). Each fits different situations. Example: two developers who redesign an API together so both needs are met are collaborating. Check question: which style is high on both assertiveness and cooperativeness?",
+      "source_ids": [
+        "c13",
+        "c1"
+      ]
+    },
+    {
+      "id": "negotiation",
+      "name": "Negotiation",
+      "aliases": [
+        "negotiation",
+        "distributive bargaining",
+        "integrative bargaining",
+        "batna",
+        "win win"
+      ],
+      "summary": "Negotiation is a process in which two or more parties exchange goods or services and try to agree on the exchange rate. Distributive bargaining divides a fixed pie (win-lose); integrative bargaining looks for settlements that create value for both (win-win). Fisher and Ury's principled negotiation advises separating people from the problem, focusing on interests rather than positions, and knowing your BATNA, the best alternative to a negotiated agreement. Example: knowing you have another job offer strengthens a salary negotiation. Check question: what does BATNA stand for?",
+      "source_ids": [
+        "c29",
+        "c1"
+      ]
+    },
+    {
+      "id": "organizational_culture",
+      "name": "Organizational culture",
+      "aliases": [
+        "culture",
+        "organizational culture",
+        "schein",
+        "artifacts",
+        "espoused values",
+        "basic assumptions",
+        "strong culture"
+      ],
+      "summary": "Organizational culture is the shared system of meaning that distinguishes one organization from others. Schein described three levels: artifacts (visible things such as dress, office layout and rituals), espoused values (stated values and strategies) and basic underlying assumptions (taken-for-granted beliefs). A strong culture, in which core values are widely shared and intensely held, guides behaviour but can resist change. Example: a startup's open office and Friday demos are artifacts of a value of openness. Check question: name Schein's three levels of culture.",
+      "source_ids": [
+        "c16",
+        "c1"
+      ]
+    },
+    {
+      "id": "culture_socialization",
+      "name": "Creating and sustaining culture",
+      "aliases": [
+        "socialization",
+        "onboarding",
+        "founders and culture",
+        "stories rituals symbols",
+        "learning culture"
+      ],
+      "summary": "Culture often starts with founders' values, is sustained by selection, top management behaviour and socialization, and is learned through stories, rituals, symbols and language. Socialization moves newcomers through pre-arrival, encounter and metamorphosis stages. Example: an IT company's story about how the founder personally fixed a client's outage at midnight teaches newcomers that customers come first. Check question: what are the three stages of socialization?",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "lewin_change",
+      "name": "Lewin's change model",
+      "aliases": [
+        "lewin",
+        "unfreeze change refreeze",
+        "force field analysis",
+        "three step change model"
+      ],
+      "summary": "Lewin's three-step model says successful change needs unfreezing (preparing people to give up the status quo), moving or changing (introducing the new way) and refreezing (making the change stick). His force-field analysis compares driving forces for change with restraining forces against it. Example: moving a team from manual deployment to CI/CD starts by showing the cost of failed releases (unfreezing). Check question: what happens in the refreezing step?",
+      "source_ids": [
+        "c9",
+        "c1"
+      ]
+    },
+    {
+      "id": "kotter_change",
+      "name": "Kotter's eight-step change plan",
+      "aliases": [
+        "kotter",
+        "eight steps",
+        "leading change",
+        "urgency"
+      ],
+      "summary": "Kotter extended Lewin into eight steps: create a sense of urgency, form a guiding coalition, create a vision, communicate it, empower others to act, create short-term wins, consolidate gains, and anchor the change in the culture. Many change efforts fail because leaders skip creating urgency or declare victory too early. Example: introducing AI tools in a company by first showing competitors' gains (urgency) and celebrating the first team's quick win. Check question: what is the first step in Kotter's plan?",
+      "source_ids": [
+        "c22",
+        "c1"
+      ]
+    },
+    {
+      "id": "resistance_to_change",
+      "name": "Resistance to change",
+      "aliases": [
+        "resistance to change",
+        "overcoming resistance",
+        "why people resist change"
+      ],
+      "summary": "People resist change because of habit, security, economic worries, fear of the unknown and selective information processing; organizations resist through structural and group inertia and threats to expertise and power. Ways to reduce resistance include education and communication, participation, support, negotiation, and building trust; manipulation and coercion work short-term but damage trust. Example: involving staff in choosing a new project-management tool reduces resistance. Check question: give two individual sources of resistance to change.",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "work_stress",
+      "name": "Work stress",
+      "aliases": [
+        "stress",
+        "work stress",
+        "eustress",
+        "distress",
+        "burnout",
+        "stress management",
+        "challenge stressors"
+      ],
+      "summary": "Stress is an unpleasant psychological process in response to environmental pressures. Lazarus and Folkman explain stress through appraisal: a situation is stressful when people judge its demands exceed their resources. Challenge stressors (workload, deadlines) can motivate, while hindrance stressors (red tape, unclear roles) mostly harm. Long-term stress can lead to burnout. Management includes realistic goals, role clarity, time management, exercise, social support and wellness programmes. Example: back-to-back release deadlines without breaks can burn out a team. Check question: what is the difference between challenge and hindrance stressors?",
+      "source_ids": [
+        "c30",
+        "c1"
+      ]
+    },
+    {
+      "id": "mgt322_objectives",
+      "name": "MGT 322 general objectives",
+      "aliases": [
+        "course objectives",
+        "general objectives",
+        "aims of the course",
+        "learning outcomes"
+      ],
+      "summary": "The syllabus sets five general objectives: understand key OB theories and apply them in IT organizations; analyse individual and group behaviour at work; apply motivation, leadership and communication theories to improve team productivity; evaluate organizational structure and design from an OB perspective; and manage change, diversity and conflict in a fast-moving technology environment.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_assessment",
+      "name": "MGT 322 marks and evaluation",
+      "aliases": [
+        "pass marks",
+        "full marks",
+        "marks",
+        "evaluation",
+        "internal evaluation",
+        "exam",
+        "semester end exam",
+        "attendance",
+        "attendance requirement",
+        "not qualified",
+        "nq",
+        "grading",
+        "assessment"
+      ],
+      "summary": "Full marks are 100 and pass marks 45. Internal evaluation carries 50% and the semester-end exam, set by Pokhara University's Office of the Controller of Examinations, carries 50% (50 + 50 = 100). The syllabus's internal weights are attendance and class participation 10%, assignments 20%, presentations and quizzes 10%, and internal assessment 60%; the faculty shares the exact plan at the start of the course. To sit the semester-end exam a student needs at least 45% in internal evaluation and 80% attendance; otherwise the result is NOT QUALIFIED (NQ). There is no re-exam for a missed formal exam, quiz or test, and students must cover classes they miss themselves.",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "id": "mgt322_textbooks",
+      "name": "MGT 322 textbooks and references",
+      "aliases": [
+        "prescribed textbooks",
+        "textbooks",
+        "text books",
+        "reference books",
+        "books",
+        "what to read",
+        "readings"
+      ],
+      "summary": "Prescribed textbooks: Robbins and Judge, Organizational Behavior (Pearson), and Nelson and Quick, Organizational Behavior (Cengage Learning). References: Stephen P. Robbins, Essentials of Organizational Behavior, and Nepal-based case materials and articles from IT companies.",
+      "source_ids": [
+        "c0",
+        "c1",
+        "c43",
+        "c44"
+      ]
+    },
+    {
+      "id": "ob_in_it",
+      "name": "OB in IT organizations",
+      "aliases": [
+        "relevance of ob in it",
+        "ob in tech firms",
+        "why ob matters for it",
+        "ob for software companies",
+        "relevance in it"
+      ],
+      "summary": "Software is built by people working in teams, so most IT project failures trace back to behaviour: unclear communication with clients, weak team cohesion, low motivation, poor leadership or resistance to a new process, not to the code itself. OB helps IT managers hire and place people, motivate developers whose work is creative and hard to measure, run agile and remote teams, handle conflict between developers, testers and clients, and lead change such as adopting AI tools. Example: a Kathmandu outsourcing firm that knows its developers value learning offers training budgets instead of only overtime pay.",
+      "source_ids": [
+        "c1",
+        "c0"
+      ]
+    },
+    {
+      "id": "ob_models",
+      "name": "Models of organizational behavior",
+      "aliases": [
+        "ob models",
+        "autocratic model",
+        "custodial model",
+        "supportive model",
+        "collegial model",
+        "models of ob",
+        "system model"
+      ],
+      "summary": "Davis and Newstrom describe four models, each resting on a different source of control. Autocratic: power, with employees obeying the boss; it gives minimal performance. Custodial: economic resources, with security and benefits making employees dependent on the organization but only passively cooperative. Supportive: leadership, where managers support employees' growth so they feel recognised and perform better. Collegial: partnership, where managers act as coaches and employees feel responsible and self-disciplined; this fits software teams of skilled professionals. A fifth, the system model, stresses trust, caring and a sense of meaning. Robbins also gives a basic OB model of inputs, processes and outcomes at the individual, group and organization levels.",
+      "source_ids": [
+        "c39",
+        "c1"
+      ]
+    },
+    {
+      "id": "values",
+      "name": "Values",
+      "aliases": [
+        "values",
+        "terminal values",
+        "instrumental values",
+        "rokeach value survey",
+        "personal values",
+        "work values"
+      ],
+      "summary": "Values are basic convictions that a way of acting or an end state is preferable to its opposite; they are stable and shape attitudes and behaviour. Rokeach split them into terminal values (desired end states, such as a comfortable life, freedom or self-respect) and instrumental values (preferred ways of behaving, such as honesty, ambition or helpfulness). People choose jobs and leave them when their values clash with the organization's, so person-organization fit matters. Example: a developer who values honesty will struggle in a team that hides bugs from the client.",
+      "source_ids": [
+        "c40",
+        "c1"
+      ]
+    },
+    {
+      "id": "motivation_in_tech",
+      "name": "Motivation in tech environments",
+      "aliases": [
+        "motivating it employees",
+        "motivation in it",
+        "motivating developers",
+        "application in tech environments",
+        "developer motivation"
+      ],
+      "summary": "In IT work, salary and good equipment act mainly as hygiene factors: missing them causes dissatisfaction, but adding more rarely inspires. Developers are often driven by challenging problems, learning, autonomy over how they work and recognition from peers, which fits Herzberg's motivators, McClelland's need for achievement and self-determination theory. Vroom's expectancy theory warns that if a promotion system feels unfair or unclear, effort drops. Practical tools: meaningful projects, clear goals, fair reviews, training budgets, flexible hours and visible credit for good work.",
+      "source_ids": [
+        "c3",
+        "c24",
+        "c4",
+        "c26",
+        "c1"
+      ]
+    },
+    {
+      "id": "group_norms_cohesion",
+      "name": "Group norms and cohesion",
+      "aliases": [
+        "norms",
+        "group norms",
+        "cohesion",
+        "cohesiveness",
+        "team cohesion"
+      ],
+      "summary": "Norms are the shared, often unwritten rules of a group, such as answering messages within an hour, doing code reviews before merging, or not criticising someone in public. Groups enforce norms through approval and pressure, which is why newcomers conform quickly. Cohesion is how strongly members are attracted to the group and want to stay. High cohesion raises productivity only when performance norms are high; a cohesive team with low norms protects slow work together. Managers build useful cohesion with shared goals, small teams, time together and team-level rewards.",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "group_decision_making",
+      "name": "Group decision-making",
+      "aliases": [
+        "group decision making",
+        "brainstorming",
+        "nominal group technique",
+        "delphi technique",
+        "electronic meeting",
+        "decision-making in groups"
+      ],
+      "summary": "Groups bring more information and more acceptance of the decision, but are slower and risk groupthink and group shift. Techniques: interacting groups (ordinary meetings); brainstorming, which collects ideas without criticism; the nominal group technique, where members write ideas alone, share them in turn, discuss and then vote privately; the Delphi technique, where experts answer questionnaires remotely over several rounds; and electronic meetings, which keep inputs anonymous. Example: a sprint team using nominal voting to pick the next feature avoids the loudest developer deciding for everyone.",
+      "source_ids": [
+        "c45",
+        "c21",
+        "c1"
+      ]
+    },
+    {
+      "id": "leadership_in_software_teams",
+      "name": "Leadership in software teams",
+      "aliases": [
+        "agile leadership",
+        "leading software teams",
+        "scrum master",
+        "tech lead",
+        "relevance in software teams",
+        "leadership in agile teams"
+      ],
+      "summary": "Software teams of skilled professionals usually respond best to participative, transformational and servant styles rather than close supervision. In Scrum, the Scrum Master is a servant-leader who removes obstacles and coaches self-managing teams, while the Product Owner sets priorities. Situational leadership fits well: a new intern needs direction, a senior developer needs delegation. Tech leads lead through expertise (expert power) more than position. A crisis, such as a production outage, may briefly need directive leadership.",
+      "source_ids": [
+        "c46",
+        "c34",
+        "c19",
+        "c1"
+      ]
+    },
+    {
+      "id": "effective_it_communication",
+      "name": "Effective IT communication",
+      "aliases": [
+        "effective communication in it",
+        "it communication",
+        "technical communication",
+        "communicating with clients",
+        "effective it communication"
+      ],
+      "summary": "Effective communication in IT means matching the message to the audience and the channel. Explain technical issues to clients in business terms without jargon; write clear tickets, documentation and commit messages; use rich channels (a call or meeting) for complex or emotional issues and lean ones (chat, email) for routine updates; confirm understanding with active listening and feedback; and keep stand-ups short and regular. Example: telling a client 'the payment page will be down for one hour on Saturday night' instead of 'we are migrating the database schema'.",
+      "source_ids": [
+        "c1",
+        "c33"
+      ]
+    },
+    {
+      "id": "virtual_teams",
+      "name": "Virtual teams",
+      "aliases": [
+        "virtual teams",
+        "remote teams",
+        "distributed teams",
+        "remote work",
+        "working from home"
+      ],
+      "summary": "Virtual teams work across distance through technology such as video calls, chat and shared code repositories. They widen the talent pool and suit outsourcing firms in Nepal that work for clients abroad, but they lose non-verbal cues, build trust more slowly and must manage time zone gaps. Good practice: a clear purpose and roles, a few overlapping working hours, agreed response-time norms, regular video meetings, written decisions, and some social time to build trust.",
+      "source_ids": [
+        "c1",
+        "c43"
+      ]
+    },
+    {
+      "id": "culture_types",
+      "name": "Types of organizational culture",
+      "aliases": [
+        "types of culture",
+        "culture types",
+        "types of organizational culture",
+        "competing values framework",
+        "clan culture",
+        "adhocracy culture",
+        "market culture",
+        "hierarchy culture",
+        "strong culture",
+        "weak culture"
+      ],
+      "summary": "Cameron and Quinn's competing values framework describes four culture types. Clan: friendly and family-like, valuing teamwork and loyalty. Adhocracy: dynamic and entrepreneurial, valuing innovation and risk-taking; typical of tech startups. Market: results-driven and competitive, valuing targets and winning. Hierarchy: structured and controlled, valuing rules and efficiency; common in banks and government. Cultures are also strong, when core values are widely shared and intensely held, or weak. Most firms mix types, and one dominates.",
+      "source_ids": [
+        "c41",
+        "c1"
+      ]
+    },
+    {
+      "id": "ob_structure_types",
+      "name": "Types of organizational structure",
+      "aliases": [
+        "structure types",
+        "types of structure",
+        "organizational design",
+        "functional structure",
+        "divisional structure",
+        "matrix structure",
+        "flat structure",
+        "mechanistic",
+        "organic structure",
+        "team structure"
+      ],
+      "summary": "Structure is how tasks are divided, grouped and coordinated. Its elements are work specialization, departmentalization, chain of command, span of control, centralization and formalization. Common designs: simple (a small startup run by its founder); functional (development, testing, sales departments); divisional (by product or region); matrix, where a developer reports to both a functional manager and a project manager; and team-based or flat structures common in agile firms. Burns and Stalker contrasted mechanistic structures, which are rigid and suit stable work, with organic ones, which are flexible and suit innovation.",
+      "source_ids": [
+        "c47",
+        "c48",
+        "c1"
+      ]
+    },
+    {
+      "id": "culture_and_innovation",
+      "name": "Culture and innovation",
+      "aliases": [
+        "role of culture in innovation",
+        "innovative culture",
+        "culture and innovation",
+        "innovation culture"
+      ],
+      "summary": "Culture decides whether people dare to try new ideas. Innovative cultures accept risk, tolerate and learn from failure, give people time and autonomy to experiment, reward new ideas, communicate openly and have flat, organic structures; psychological safety lets people speak up. A rigid hierarchy that punishes mistakes kills innovation. Example: a software company running hackathons and letting a failed prototype count as learning, not as a mark against the team.",
+      "source_ids": [
+        "c41",
+        "c48",
+        "c1"
+      ]
+    },
+    {
+      "id": "cultural_change_it",
+      "name": "Cultural change in IT firms",
+      "aliases": [
+        "cultural change",
+        "changing culture",
+        "culture change in it firms",
+        "devops culture",
+        "agile transformation"
+      ],
+      "summary": "Culture is hard to change because it lives in shared assumptions, but change is likelier during a crisis, a leadership change, or when the firm is young and small. Leaders change culture by modelling new behaviour, changing what they reward and measure, hiring and socialising for new values, retelling stories, and changing structures and rituals. Examples in IT: moving from waterfall to agile, adopting DevOps, where development and operations share responsibility, or making AI tools part of daily work. Expect resistance and use a change model such as Kotter's.",
+      "source_ids": [
+        "c16",
+        "c22",
+        "c1"
+      ]
+    },
+    {
+      "id": "managing_transitions",
+      "name": "Managing transitions",
+      "aliases": [
+        "managing transitions",
+        "transition model",
+        "bridges transition model",
+        "neutral zone",
+        "change transition"
+      ],
+      "summary": "Bridges separates change (the external event, such as a new system going live) from transition (the psychological process people go through). Transition has three phases: Ending, Losing and Letting Go, where people grieve what they lose; the Neutral Zone, a confusing in-between period that is also creative; and the New Beginning, where people accept the new way. Managers help by acknowledging losses, communicating often, giving short-term goals and support in the neutral zone, and celebrating early wins. Example: when a firm moves from on-premise servers to the cloud, sysadmins need reassurance and retraining, not just a go-live date.",
+      "source_ids": [
+        "c42",
+        "c1"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "subject_id": "erg_theory",
+      "predicate": "revises",
+      "object_id": "maslow",
+      "source_ids": [
+        "c25"
+      ]
+    },
+    {
+      "subject_id": "herzberg",
+      "predicate": "is a content theory alongside",
+      "object_id": "maslow",
+      "source_ids": [
+        "c1"
+      ]
+    },
+    {
+      "subject_id": "kotter_change",
+      "predicate": "extends",
+      "object_id": "lewin_change",
+      "source_ids": [
+        "c22"
+      ]
+    },
+    {
+      "subject_id": "fundamental_attribution_error",
+      "predicate": "is an error in",
+      "object_id": "attribution_theory",
+      "source_ids": [
+        "c37"
+      ]
+    },
+    {
+      "subject_id": "conflict_handling_styles",
+      "predicate": "are ways to manage",
+      "object_id": "conflict",
+      "source_ids": [
+        "c13"
+      ]
+    },
+    {
+      "subject_id": "groupthink",
+      "predicate": "is a risk in",
+      "object_id": "group_vs_team",
+      "source_ids": [
+        "c21"
+      ]
+    },
+    {
+      "subject_id": "transformational_leadership",
+      "predicate": "builds on",
+      "object_id": "leadership_trait_behavior",
+      "source_ids": [
+        "c20"
+      ]
+    },
+    {
+      "subject_id": "job_characteristics_model",
+      "predicate": "applies",
+      "object_id": "ob_motivation",
+      "source_ids": [
+        "c15"
+      ]
+    },
+    {
+      "subject_id": "organizational_behavior",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_1",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "ob_contributing_disciplines",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_1",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "ob_in_it",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_1",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "ob_models",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_1",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "hawthorne_studies",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_1",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "ob_challenges",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_1",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "big_five",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_2",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "mbti",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_2",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "perception",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_2",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "attribution_theory",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_2",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "learning_reinforcement",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_2",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "attitudes",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_2",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "values",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_2",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "maslow",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_3",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "herzberg",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_3",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "expectancy_theory",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_3",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "mcclelland",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_3",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "motivation_in_tech",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_3",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "group_vs_team",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_4",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "tuckman",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_4",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "group_properties",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_4",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "group_norms_cohesion",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_4",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "group_decision_making",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_4",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "groupthink",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_4",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "social_loafing",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_4",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "leadership_trait_behavior",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_5",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "contingency_leadership",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_5",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "transformational_leadership",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_5",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "leadership_in_software_teams",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_5",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "communication_process",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_6",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "communication_barriers",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_6",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "effective_it_communication",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_6",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "virtual_teams",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_6",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "conflict",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_7",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "conflict_handling_styles",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_7",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "negotiation",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_7",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "organizational_culture",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_8",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "culture_types",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_8",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "ob_structure_types",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_8",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "culture_and_innovation",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_8",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "culture_socialization",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_8",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "lewin_change",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_9",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "kotter_change",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_9",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "resistance_to_change",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_9",
+      "source_ids": [
+        "c0"
+      ]
+    },
+    {
+      "subject_id": "managing_transitions",
+      "predicate": "is taught in",
+      "object_id": "mgt322_unit_9",
+      "source_ids": [
+        "c0"
+      ]
+    }
+  ]
+}

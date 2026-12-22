@@ -1,0 +1,77 @@
+[
+  {
+    "id": "1",
+    "citation": "Pierce, J. L., Kostova, T., & Dirks, K. T. (2001) — Toward a Theory of Psychological Ownership in Organizations. Academy of Management Review, 26(2), 298–310. Peer-reviewed theoretical framework for psychological ownership.",
+    "url": "https://doi.org/10.5465/amr.2001.4378028"
+  },
+  {
+    "id": "2",
+    "citation": "Rotter, J. B. (1966) — Generalized expectancies for internal versus external control of reinforcement. Psychological Monographs, 80(1), 1–28. Foundational locus-of-control publication.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/5340840/"
+  },
+  {
+    "id": "3",
+    "citation": "Edmondson, A. (1999) — Psychological Safety and Learning Behavior in Work Teams. Administrative Science Quarterly, 44(2), 350–383. Study of 51 work teams; association with team learning.",
+    "url": "https://doi.org/10.2307/2666999"
+  },
+  {
+    "id": "4",
+    "citation": "International Telecommunication Union (2026, Nov 3) — 6.3 billion people now online, yet digital divides persist. Global internet-user estimate; 76% of population.",
+    "url": "https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx"
+  },
+  {
+    "id": "5",
+    "citation": "Thales (2026) — 2026 Bad Bot Report. Full-year 2025 traffic study; 53% bots / 47% human. Vendor-measured traffic, not counts of users.",
+    "url": "https://cpl.thalesgroup.com/en-gb/node/52621"
+  },
+  {
+    "id": "6",
+    "citation": "Stanford Institute for Human-Centered AI (2025) — AI Index Report 2025, Research and Development, inference cost. Comparable MMLU benchmark performance, $20 vs $0.07 per million tokens.",
+    "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development"
+  },
+  {
+    "id": "7",
+    "citation": "Stanford Institute for Human-Centered AI (2026) — AI Index Report 2026, Economy, section 4.3. Survey-based AI adoption; 55%, 78%, 88% in 2023–25.",
+    "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+  },
+  {
+    "id": "8",
+    "citation": "McKinsey & Company (2026, Aug 25) — The state of AI in 2026: On the road to ROI. Global survey; adoption and scaling, large-firm agent use, productivity and EBIT reporting.",
+    "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"
+  },
+  {
+    "id": "9",
+    "citation": "World Economic Forum (2025) — The Future of Jobs Report 2025. Employer expectations through 2030; 39% core skill change and changing skill demands. Forecast, not observed future.",
+    "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
+  },
+  {
+    "id": "10",
+    "citation": "International Labour Organization & NASK (2025, May 20) — One in four jobs at risk of being transformed by GenAI: global index. Modeled occupational exposure, not actual job losses.",
+    "url": "https://www.ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows"
+  },
+  {
+    "id": "11",
+    "citation": "Dell’Acqua, F., et al. (2023) — Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. HBS Working Paper 24-013. 758 consultants, task-level productivity and accuracy; boundaries of AI performance.",
+    "url": "https://www.hbs.edu/ris/download.aspx?name=24-013.pdf"
+  },
+  {
+    "id": "12",
+    "citation": "Shopify (2025, Oct 28) — Serious results, unserious methods: Shopify’s AI playground. Company account of AI expectation and experimentation. Policy example, not an independent evaluation.",
+    "url": "https://www.shopify.com/news/unserious-exploration"
+  },
+  {
+    "id": "13",
+    "citation": "NIST (2024) — Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile. NIST AI 600-1. Voluntary framework on governance, evaluation and risk-based oversight.",
+    "url": "https://doi.org/10.6028/NIST.AI.600-1"
+  },
+  {
+    "id": "14",
+    "citation": "Klarna (2024, Feb 27) — Klarna AI assistant handles two-thirds of customer service chats in its first month. Company-reported equivalent workload and contact volumes; not a verified count of layoffs.",
+    "url": "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/"
+  },
+  {
+    "id": "15",
+    "citation": "Finextra (2025, May 9) — Klarna rethinks AI customer service push as CEO acknowledges value of human touch. Reporting on CEO’s cost/quality concerns and strategy rebalancing; secondary source. this document’s three-level OB framework and initial example selection. Unverified or less directly relevant anecdotes were omitted, and Rotter’s foundational 1966 publication is cited here.",
+    "url": "https://www.finextra.com/newsarticle/45956/klarna-rethinks-ai-customer-service-push-as-as-ceo-acknowledges-value-of-human-touch"
+  }
+]
