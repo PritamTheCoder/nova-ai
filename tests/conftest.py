@@ -77,7 +77,14 @@ class FakeProvider:
         self._queue.put_nowait(None)
 
 
+SETTLE_ROUND_SECONDS = 0.001
+
+
 async def settle(rounds: int = 20) -> None:
-    """Let background tasks run until queued events are processed."""
+    """Let background tasks run until queued events are processed.
+
+    Each round lets a little real time pass (not just a loop turn): the session store works in
+    a thread, which a slower machine (e.g. a CI runner) does not finish within bare yields.
+    """
     for _ in range(rounds):
-        await asyncio.sleep(0)
+        await asyncio.sleep(SETTLE_ROUND_SECONDS)

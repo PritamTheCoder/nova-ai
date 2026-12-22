@@ -1,0 +1,19 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      # The full set, so pyright can check the Apple Silicon code too (it installs on Linux; it
+      # just is not used there).
+      - name: Install dependencies
+        run: uv sync --frozen --extra local
+      - name: Lint, format check, types, tests
+        run: make check
