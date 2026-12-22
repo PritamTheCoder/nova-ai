@@ -29,6 +29,8 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC"]
+# IPA phoneme symbols in Kokoro pronunciation fixes, not typos.
+allowed-confusables = ["ˈ", "ˌ", "ɪ"]
 
 [tool.pyright]
 include = ["backend", "scripts", "tests"]

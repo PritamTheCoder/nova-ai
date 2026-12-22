@@ -5,7 +5,7 @@ import logging
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Final, Protocol
+from typing import Final, Protocol, cast
 
 import numpy as np
 import numpy.typing as npt
@@ -15,6 +15,10 @@ NORMAL_SPEED: Final = 1.0
 # The fp16 Kokoro model overflows to NaN on rare inputs ("...working with AI."), which its
 # silence trim turns into empty audio; a slightly different speed avoids it (measured).
 RETRY_SPEED: Final = 1.02
+
+# Kokoro's English phonemes for words it reads wrongly, and what to say instead.
+# Kokoro phonemizes "Namaste" by English rules as "NAM-ast"; it is "nuh-MUS-tay".
+PRONUNCIATION_FIXES: Final = (("nˈæmæst", "nəmˈʌstˌeɪ"),)
 
 logger = logging.getLogger(__name__)
 
@@ -74,12 +78,28 @@ class KokoroTts:
         return b""
 
 
+def fix_pronunciations(phonemes: str) -> str:
+    """Replace the phonemes of words Kokoro reads wrongly (see PRONUNCIATION_FIXES)."""
+    for wrong, right in PRONUNCIATION_FIXES:
+        phonemes = phonemes.replace(wrong, right)
+    return phonemes
+
+
 def _default_loader(model_path: Path, voices_path: Path) -> Synthesize:
     from kokoro_onnx import Kokoro  # onnxruntime import, only when used
 
     kokoro = Kokoro(str(model_path), str(voices_path))
+    # kokoro-onnx leaves phonemize's text parameter untyped; it takes and returns str.
+    phonemize = cast(
+        Callable[[str, str], str],
+        kokoro.tokenizer.phonemize,  # pyright: ignore[reportUnknownMemberType]
+    )
 
     def synthesize(text: str, speed: float, voice: str) -> tuple[Samples, int]:
+        phonemes = phonemize(text, "en-us")
+        if (fixed := fix_pronunciations(phonemes)) != phonemes:
+            # Only sentences with a fixed word take the phoneme route; the rest are unchanged.
+            return kokoro.create(fixed, voice=voice, speed=speed, lang="en-us", is_phonemes=True)
         return kokoro.create(text, voice=voice, speed=speed, lang="en-us")
 
     return synthesize

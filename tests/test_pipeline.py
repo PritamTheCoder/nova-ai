@@ -500,3 +500,11 @@ def test_groq_is_not_registered_without_a_key(tmp_path: Path, knowledge: Knowled
     settings = make_settings(**_local_paths(tmp_path))
     factories = build_provider_factories(settings, detect_capabilities(settings), knowledge)
     assert "groq" not in factories and "pipeline" in factories
+
+
+def test_kokoro_says_namaste_the_nepali_way() -> None:
+    """English rules read it "NAM-ast"; it is "nuh-MUS-tay". Other phonemes are untouched."""
+    from backend.providers.tts import fix_pronunciations
+
+    assert fix_pronunciations("nˈæmæst, ˈɛvɹɪwˌʌn!") == "nəmˈʌstˌeɪ, ˈɛvɹɪwˌʌn!"
+    assert fix_pronunciations("hˈɛloʊ!") == "hˈɛloʊ!"
