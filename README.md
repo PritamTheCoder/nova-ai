@@ -1,4 +1,4 @@
-# NOVA: a talking AI colleague for live presentations
+# NOVA: a talking AI colleague
 
 NOVA is a 3D avatar that you talk to out loud. It listens through the browser microphone and
 answers with its own voice, lip-synced, in real time. It was built for the talk *"Become Leaders —
@@ -6,8 +6,26 @@ In the Age of Artificial Intelligence"* and for an Organizational Behaviour cour
 answers from a small knowledge base of course notes, can look through the camera when asked, and
 remembers who said what during the session.
 
-- **Avatars:** a human (Ready Player Me model via TalkingHead) and a capybara, each with its own voice.
-- **Three modes:** if one fails, NOVA moves on to the next by itself.
+## What NOVA can do
+
+- **Talk in real time:** listens through the microphone and answers aloud within about a second;
+  you can interrupt it mid-sentence, or type instead of speaking.
+- **Lip-synced 3D avatars:** a human (Ready Player Me model via TalkingHead) and a capybara,
+  each with its own voice.
+- **Gestures and emotions:** nods, waves, shrugs, thumbs-up, laughter and facial expressions
+  that follow what it says.
+- **Vision:** with the camera on, ask "what am I holding?" and it looks at one frame and
+  describes it. It never identifies people from their faces.
+- **Course knowledge:** answers from the MGT 322 syllabus, Organizational Behaviour notes and
+  the talk's briefing, and says where an answer comes from.
+- **Memory:** remembers who said what during the session, and brings it up later, until
+  the presenter resets it.
+- **Speaker awareness:** knows who is talking when they introduce themselves or the presenter
+  picks a name, and greets them.
+- **Proactive:** follows up when a question it asked goes unanswered.
+- **Keeps going when a service fails:** moves from Gemini to Groq to offline mode by itself.
+
+**Three modes:** if one fails, NOVA moves on to the next by itself.
 
 | Mode | What runs where | Needs |
 |---|---|---|
@@ -42,8 +60,9 @@ make run            # foreground; starts on Gemini, falls back to Groq, then off
 ```
 
 `make install` is safe to run again: it never overwrites `.env` and skips models it already has.
-On Apple Silicon it downloads about 4 GB: Kokoro, Whisper and Qwen. On other machines it downloads
-only the Kokoro voice (about 120 MB), because offline mode needs MLX.
+On Apple Silicon it downloads about 4 GB: Kokoro, Whisper and Qwen. On Linux (with any GPU, or
+none) and other machines it downloads only the Kokoro voice (about 120 MB) and runs on the Gemini
+and Groq APIs, because offline mode needs MLX.
 
 ### Choosing the starting mode
 

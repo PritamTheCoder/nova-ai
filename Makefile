@@ -84,7 +84,9 @@ demo: ## Start the server in the background, wait until healthy, open the browse
 open: ## Open NOVA in Chrome, else Brave, else the default browser
 	@if [ -d "/Applications/Google Chrome.app" ]; then open -a "Google Chrome" $(URL); \
 	elif [ -d "/Applications/Brave Browser.app" ]; then open -a "Brave Browser" $(URL); \
-	else open $(URL); fi
+	elif command -v xdg-open > /dev/null; then xdg-open $(URL); \
+	elif command -v open > /dev/null; then open $(URL); \
+	else echo "Open $(URL) in Chrome or Brave"; fi
 
 stop: ## Stop the background server started by `make demo`
 	@if [ -f $(PID_FILE) ] && kill -0 $$(cat $(PID_FILE)) 2>/dev/null; then \
