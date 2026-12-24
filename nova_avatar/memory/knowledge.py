@@ -1,5 +1,6 @@
-"""Knowledge NOVA can cite: the presentation briefing (a JSON concept graph plus BM25 full-text
-passages) and, optionally, OB course notes for teaching (knowledge/course.json). Every item is
+"""Knowledge NOVA can cite: the documents it was given (a JSON concept graph plus BM25 full-text
+passages) and, optionally, course notes for teaching (knowledge/course.json) and NOVA's own
+documentation (knowledge/nova.json). Every item is
 cited, and every search result says which collection it came from."""
 
 import json
@@ -69,11 +70,11 @@ _STOPWORDS: Final = frozenset(
 _MIN_CONCEPT_SCORE: Final = 0.6  # half-matching a two-word name is noise
 # Optional extra collections, each {"sources": [...], "concepts": [...], "relationships": [...]}.
 EXTRA_COLLECTION_FILES: Final = (("course", "course.json"), ("nova", "nova.json"))
-# What NOVA calls each collection when it speaks; passages always come from the briefing.
+# What NOVA calls each collection when it speaks; passages always come from the documents.
 COLLECTION_LABELS: Final = MappingProxyType(
     {
-        "briefing": "presentation briefing",
-        "course": "OB course notes",
+        "documents": "knowledge documents",
+        "course": "course notes",
         "nova": "NOVA's own documentation",
     }
 )
@@ -98,7 +99,7 @@ class Concept:
     summary: str
     source_ids: tuple[str, ...]
     pages: tuple[int, ...]
-    collection: str = "briefing"  # a key of COLLECTION_LABELS
+    collection: str = "documents"  # a key of COLLECTION_LABELS
 
 
 @dataclass(frozen=True, slots=True)
@@ -139,12 +140,12 @@ class KnowledgeResult:
             dict.fromkeys(
                 (
                     *(COLLECTION_LABELS[c.collection] for c in self.concepts),
-                    *(COLLECTION_LABELS["briefing"] for _ in self.passages[:1]),
+                    *(COLLECTION_LABELS["documents"] for _ in self.passages[:1]),
                 )
             )
         )
         return {
-            "provenance": " and ".join(labels) if labels else COLLECTION_LABELS["briefing"],
+            "provenance": " and ".join(labels) if labels else COLLECTION_LABELS["documents"],
             "concepts": [
                 {
                     "name": c.name,
@@ -317,13 +318,19 @@ class KnowledgeBase:
             ).fetchall()
         return tuple(self.passages[int(row[0])] for row in cast(list[tuple[int]], rows))
 
+    @property
+    def collections(self) -> frozenset[str]:
+        """Which collections hold anything: the prompt only describes what is really there."""
+        found = {concept.collection for concept in self.concepts}
+        return frozenset(found | ({"documents"} if self.passages else set()))
+
     def digest(self) -> str:
-        briefing = tuple(f"- {c.name}" for c in self.concepts if c.collection == "briefing")
+        documents = tuple(f"- {c.name}" for c in self.concepts if c.collection == "documents")
         course = tuple(f"- {c.name}" for c in self.concepts if c.collection == "course")
         nova = tuple(f"- {c.name}" for c in self.concepts if c.collection == "nova")
         sections = (
-            *briefing,
-            *(("OB course notes (teaching topics):", *course) if course else ()),
+            *documents,
+            *(("Course notes (teaching topics):", *course) if course else ()),
             *(("About NOVA itself:", *nova) if nova else ()),
         )
         return "\n".join(sections)

@@ -1,6 +1,6 @@
-"""Offline conversation: whisper.cpp speech recognition → local Qwen → Kokoro voice.
+"""Offline conversation: whisper.cpp speech recognition → local Qwen → Kokoro or Piper voice.
 
-English only, fully on this machine, no network.
+English or Nepali, fully on this machine, no network.
 """
 
 import asyncio
@@ -19,10 +19,10 @@ from collections.abc import (
 )
 from typing import Final
 
-from backend.conversation.context import STAGE_CUE_PREFIX, build_offline_instruction
-from backend.memory.knowledge import COLLECTION_LABELS, KnowledgeBase, KnowledgeResult
-from backend.providers.asr import SpeechToText
-from backend.providers.base import (
+from nova_avatar.conversation.context import STAGE_CUE_PREFIX, build_offline_instruction
+from nova_avatar.memory.knowledge import COLLECTION_LABELS, KnowledgeBase, KnowledgeResult
+from nova_avatar.providers.asr import SpeechToText
+from nova_avatar.providers.base import (
     EMOTIONS,
     GESTURES,
     AudioOut,
@@ -37,8 +37,8 @@ from backend.providers.base import (
     TurnComplete,
     UserTranscript,
 )
-from backend.providers.llm import TextLlm
-from backend.providers.tts import TextToSpeech
+from nova_avatar.providers.llm import TextLlm
+from nova_avatar.providers.tts import TextToSpeech
 
 logger = logging.getLogger(__name__)
 
@@ -58,7 +58,8 @@ KNOWLEDGE_PASSAGES: Final = 1
 KNOWLEDGE_PASSAGE_CHARS: Final = 400
 KNOWLEDGE_SUMMARY_CHARS: Final = 320  # course summaries run to ~900 chars
 
-_SENTENCE_END: Final = re.compile(r"[.!?]+[\"')\]]*\s+")
+# The danda (।, ॥) ends a sentence in Nepali.
+_SENTENCE_END: Final = re.compile(r"[.!?।॥]+[\"')\]]*\s+")
 _CLAUSE_END: Final = re.compile(r"[,;:][\"')\]]*\s+")
 # [nod] as instructed; (nod) too, which the Groq model sometimes writes instead.
 _TAG: Final = re.compile(r"\s*(?:\[([A-Za-z][A-Za-z _-]{0,20})\]|\(([A-Za-z][A-Za-z _-]{0,20})\))")
@@ -171,7 +172,7 @@ def _cite(source_ids: Sequence[str]) -> str:
 
 
 def render_knowledge(result: KnowledgeResult) -> str:
-    """A compact ``<knowledge>`` block; empty when the briefing has nothing relevant."""
+    """A compact ``<knowledge>`` block; empty when the notes have nothing relevant."""
     names = {concept.id: concept.name for concept in result.concepts}
     # The best match stays whole (its key fact may come last); the rest are shortened.
     concepts = [

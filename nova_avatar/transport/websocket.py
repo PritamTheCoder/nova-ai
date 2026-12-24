@@ -7,8 +7,8 @@ from typing import Final
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 
-from backend.conversation.orchestrator import Orchestrator, SendAudio, SendJson
-from backend.transport.messages import CLIENT_MESSAGE_ADAPTER
+from nova_avatar.conversation.orchestrator import Orchestrator, SendAudio, SendJson
+from nova_avatar.transport.messages import CLIENT_MESSAGE_ADAPTER
 
 logger = logging.getLogger(__name__)
 

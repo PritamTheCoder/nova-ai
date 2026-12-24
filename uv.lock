@@ -1250,33 +1250,29 @@ wheels = [
 ]
 
 [[package]]
-name = "nova"
+name = "nova-avatar"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "google-genai" },
     { name = "httpx" },
+    { name = "kokoro-onnx" },
+    { name = "numpy" },
     { name = "pydantic-settings" },
+    { name = "pypdf" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
 [package.optional-dependencies]
 local = [
-    { name = "kokoro-onnx" },
     { name = "mlx-vlm" },
-    { name = "numpy" },
     { name = "pywhispercpp" },
-]
-voice = [
-    { name = "kokoro-onnx" },
-    { name = "numpy" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "httpx" },
-    { name = "pypdf" },
     { name = "pyright" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
@@ -1288,12 +1284,11 @@ requires-dist = [
     { name = "fastapi" },
     { name = "google-genai" },
     { name = "httpx" },
-    { name = "kokoro-onnx", marker = "extra == 'local'" },
-    { name = "kokoro-onnx", marker = "extra == 'voice'" },
+    { name = "kokoro-onnx" },
     { name = "mlx-vlm", marker = "extra == 'local'" },
-    { name = "numpy", marker = "extra == 'local'" },
-    { name = "numpy", marker = "extra == 'voice'" },
+    { name = "numpy" },
     { name = "pydantic-settings" },
+    { name = "pypdf" },
     { name = "pywhispercpp", marker = "extra == 'local'" },
     { name = "uvicorn", extras = ["standard"] },
 ]
@@ -1302,7 +1297,6 @@ provides-extras = ["voice", "local"]
 [package.metadata.requires-dev]
 dev = [
     { name = "httpx" },
-    { name = "pypdf" },
     { name = "pyright" },
     { name = "pytest" },
     { name = "pytest-asyncio" },

@@ -55,6 +55,17 @@ class Settings(BaseSettings):
     kokoro_model_path: Path | None = Path("models/kokoro/kokoro-v1.0.int8.onnx")
     kokoro_voices_path: Path | None = Path("models/kokoro/voices-v1.0.bin")
     kokoro_voices: dict[str, str] = {"human": "af_heart", "capybara": "am_puck"}
+    # Piper's Nepali voices speak every sentence written in Devanagari; Kokoro speaks the rest.
+    # Measured pitch: the google voice's 18 speakers are all female (224-266 Hz), chitwan is
+    # male (146 Hz), matching each avatar's English voice. "#n" picks a speaker in the file.
+    nepali_voices: dict[str, str] = {
+        "human": "models/piper/ne_NP-google-medium.onnx#0",
+        "capybara": "models/piper/ne_NP-chitwan-medium.onnx",
+    }
+    # What Whisper listens for (offline and Groq). "ne" hears Nepali in Devanagari and still
+    # writes English as English (measured on 6 English and 2 Nepali clips); "auto" mistakes
+    # Nepali for Bengali or Gujarati and writes that script. Use "en" for English-only events.
+    speech_language: str = "ne"
     whisper_model_path: Path | None = Path("models/whisper/ggml-large-v3-turbo-q5_0.bin")
     database_path: Path = Path("data/nova.db")
     knowledge_dir: Path = Path("knowledge")

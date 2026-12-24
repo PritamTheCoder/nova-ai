@@ -15,11 +15,11 @@ from pathlib import Path
 
 import numpy as np
 
-from backend.config import Settings, load_settings
-from backend.conversation.context import MemorySnapshot, build_system_instruction
-from backend.memory.knowledge import KnowledgeBase
-from backend.providers.asr import SpeechToText, WhisperAsr
-from backend.providers.base import (
+from nova_avatar.config import Settings, load_settings
+from nova_avatar.conversation.context import MemorySnapshot, build_system_instruction
+from nova_avatar.memory.knowledge import KnowledgeBase
+from nova_avatar.providers.asr import SpeechToText, WhisperAsr
+from nova_avatar.providers.base import (
     AudioOut,
     Expression,
     NovaTranscript,
@@ -28,11 +28,11 @@ from backend.providers.base import (
     UserTranscript,
     VisionProvider,
 )
-from backend.providers.groq import GroqAsr, GroqLlm, make_client
-from backend.providers.llm import LocalQwenLlm, TextLlm
-from backend.providers.pipeline import PipelineProvider
-from backend.providers.tts import KokoroTts
-from backend.providers.vision import GeminiVision, LocalQwenVision
+from nova_avatar.providers.groq import GroqAsr, GroqLlm, make_client
+from nova_avatar.providers.llm import LocalQwenLlm, TextLlm
+from nova_avatar.providers.pipeline import PipelineProvider
+from nova_avatar.providers.tts import KokoroTts
+from nova_avatar.providers.vision import GeminiVision, LocalQwenVision
 
 FRAME_PATH = Path("tests/fixtures/frame.jpg")
 VISION_QUESTION = "What shapes and colors do you see?"

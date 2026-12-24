@@ -1,6 +1,6 @@
 from google.genai import types
 
-from backend.providers.base import (
+from nova_avatar.providers.base import (
     AudioOut,
     GoingAway,
     Interrupted,
@@ -11,7 +11,7 @@ from backend.providers.base import (
     TurnComplete,
     UserTranscript,
 )
-from backend.providers.realtime import build_connect_config, parse_server_message
+from nova_avatar.providers.realtime import build_connect_config, parse_server_message
 
 
 def audio_part(data: bytes) -> types.Part:

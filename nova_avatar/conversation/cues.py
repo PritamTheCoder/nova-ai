@@ -8,7 +8,7 @@ nothing: the cue reaches the avatar alongside the words.
 import re
 from typing import Final
 
-from backend.providers.base import Expression
+from nova_avatar.providers.base import Expression
 
 
 def _rule(pattern: str, *, at_start: bool = False) -> re.Pattern[str]:

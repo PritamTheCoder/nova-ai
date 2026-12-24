@@ -1,8 +1,8 @@
 import pytest
 
-from backend.conversation.state_machine import ConversationState as S
-from backend.conversation.state_machine import Trigger as T
-from backend.conversation.state_machine import transition
+from nova_avatar.conversation.state_machine import ConversationState as S
+from nova_avatar.conversation.state_machine import Trigger as T
+from nova_avatar.conversation.state_machine import transition
 
 
 @pytest.mark.parametrize(
@@ -47,8 +47,8 @@ import asyncio  # noqa: E402
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402
 
-from backend.memory.session_store import SessionStore  # noqa: E402
-from backend.providers.base import (  # noqa: E402
+from nova_avatar.memory.session_store import SessionStore  # noqa: E402
+from nova_avatar.providers.base import (  # noqa: E402
     AudioOut,
     Expression,
     GoingAway,
@@ -60,7 +60,7 @@ from backend.providers.base import (  # noqa: E402
     TurnComplete,
     UserTranscript,
 )
-from backend.transport.messages import (  # noqa: E402
+from nova_avatar.transport.messages import (  # noqa: E402
     AvatarMessage,
     PlaybackDoneMessage,
     ResetMessage,

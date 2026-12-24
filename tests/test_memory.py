@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from backend.memory.session_store import SessionStore, Summary
+from nova_avatar.memory.session_store import SessionStore, Summary
 
 
 @pytest.fixture

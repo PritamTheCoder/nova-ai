@@ -9,13 +9,14 @@ NOVA_MODE := $(if $(filter local,$(MODE)),pipeline,$(if $(filter gemini,$(MODE))
 URL := http://$(HOST):$(PORT)
 PID_FILE := data/server.pid
 LOG_FILE := data/server.log
+VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
 
 .DEFAULT_GOAL := help
 # Apple Silicon gets the fully offline mode (MLX); anything else gets the Kokoro voice for Groq.
 APPLE_SILICON := $(and $(filter Darwin,$(shell uname -s)),$(filter arm64,$(shell uname -m)))
 EXTRA := $(if $(APPLE_SILICON),local,voice)
 
-.PHONY: help install models env docker-up docker-down run demo gemini groq local stop restart status logs open test lint format typecheck check probe smoke bench knowledge clean
+.PHONY: help install models env docker-up docker-down run demo gemini groq local stop restart status logs open test lint format typecheck check probe smoke bench knowledge skill package version clean
 
 help: ## List the available commands
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  \033[1m%-12s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -117,11 +118,24 @@ format: ## Format the code with ruff
 typecheck: ## Type-check with pyright
 	uv run pyright
 
-check: ## All quality gates: lint, format check, types, tests
+check: ## All quality gates: lint, format check, types, tests (and the private skill, if present)
 	uv run ruff check .
 	uv run ruff format --check .
 	uv run pyright
 	uv run pytest -q
+	uv run python -m scripts.check_skill
+
+package: ## Build the PyPI package into dist/ and check that its `nova` command runs
+	uv build -q
+	uvx --isolated --from dist/nova_avatar-$(VERSION)-py3-none-any.whl nova version
+
+skill: ## Private: check the Agensi skill and build dist/nova-voice-assistant-<version>.zip to upload
+	uv run python -m scripts.check_skill --build
+
+version: ## Set the release version everywhere (pyproject, skill, install pins): make version V=1.0.0
+	@test -n "$(V)" || { echo "usage: make version V=X.Y.Z"; exit 1; }
+	uv run python -m scripts.check_skill --set-version $(V)
+	uv lock
 
 probe: ## Check every Gemini key with a real Live connection (never prints keys)
 	uv run python -m scripts.probe

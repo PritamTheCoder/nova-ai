@@ -11,9 +11,9 @@ from importlib.metadata import version
 from google import genai
 from google.genai import types
 
-from backend.config import detect_capabilities, load_settings
-from backend.providers.base import ProviderConnectionError
-from backend.providers.realtime import GeminiLiveProvider
+from nova_avatar.config import detect_capabilities, load_settings
+from nova_avatar.providers.base import ProviderConnectionError
+from nova_avatar.providers.realtime import GeminiLiveProvider
 
 
 def _text_models(client: genai.Client) -> list[str]:

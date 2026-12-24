@@ -1,4 +1,4 @@
-"""Speech recognition for the offline pipeline: whisper.cpp, English only, on this machine."""
+"""Speech recognition for the offline pipeline: whisper.cpp, on this machine."""
 
 import asyncio
 import math
@@ -52,13 +52,13 @@ def clean_transcript(text: str) -> str:
     return " ".join(_NON_SPEECH.sub(" ", text).split())
 
 
-def _default_loader(model_path: Path) -> Transcribe:
+def _default_loader(model_path: Path, language: str) -> Transcribe:
     from pywhispercpp.model import Model  # native library, only when used
 
     model = Model(
         str(model_path),
         redirect_whispercpp_logs_to=None,
-        language="en",
+        language=language,
         no_context=True,
         print_progress=False,
         print_realtime=False,
@@ -75,9 +75,13 @@ def _default_loader(model_path: Path) -> Transcribe:
 
 class WhisperAsr:
     def __init__(
-        self, model_path: Path, loader: Callable[[Path], Transcribe] | None = None
+        self,
+        model_path: Path,
+        language: str = "en",
+        loader: Callable[[Path, str], Transcribe] | None = None,
     ) -> None:
         self._model_path = model_path
+        self._language = language
         self._loader = loader if loader is not None else _default_loader
         self._transcribe: Transcribe | None = None
         self._lock = asyncio.Lock()
@@ -88,7 +92,9 @@ class WhisperAsr:
             loaded = self._transcribe
             if loaded is None:
                 loop = asyncio.get_running_loop()
-                loaded = await loop.run_in_executor(self._executor, self._loader, self._model_path)
+                loaded = await loop.run_in_executor(
+                    self._executor, self._loader, self._model_path, self._language
+                )
                 self._transcribe = loaded
             return loaded
 

@@ -2,11 +2,11 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from backend.conversation.orchestrator import Orchestrator
-from backend.conversation.state_machine import ConversationState
-from backend.memory.knowledge import KnowledgeBase
-from backend.memory.session_store import SessionStore
-from backend.providers.base import ConversationProvider, ProviderConnectionError, VisionProvider
+from nova_avatar.conversation.orchestrator import Orchestrator
+from nova_avatar.conversation.state_machine import ConversationState
+from nova_avatar.memory.knowledge import KnowledgeBase
+from nova_avatar.memory.session_store import SessionStore
+from nova_avatar.providers.base import ConversationProvider, ProviderConnectionError, VisionProvider
 from tests.conftest import FakeProvider
 
 FIXTURE_KB = Path(__file__).parent / "fixtures" / "knowledge"

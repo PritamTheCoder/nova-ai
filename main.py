@@ -2,8 +2,8 @@
 
 import uvicorn
 
-from backend.application import configure_logging, create_app
-from backend.config import load_settings
+from nova_avatar.application import configure_logging, create_app
+from nova_avatar.config import load_settings
 
 
 def main() -> None:

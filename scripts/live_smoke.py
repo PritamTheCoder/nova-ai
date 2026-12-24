@@ -5,9 +5,9 @@ import time
 import wave
 from pathlib import Path
 
-from backend.config import load_settings
-from backend.providers.base import AudioOut, ProviderError, TurnComplete
-from backend.providers.realtime import GeminiLiveProvider
+from nova_avatar.config import load_settings
+from nova_avatar.providers.base import AudioOut, ProviderError, TurnComplete
+from nova_avatar.providers.realtime import GeminiLiveProvider
 
 OUTPUT_PATH = Path("data/smoke.wav")
 OUTPUT_SAMPLE_RATE_HZ = 24_000
