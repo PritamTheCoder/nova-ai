@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from backend.conversation.context import STAGE_CUE_PREFIX
-from backend.memory.knowledge import Concept, KnowledgeBase, KnowledgeResult
-from backend.providers.asr import audio_context
-from backend.providers.base import (
+from nova_avatar.conversation.context import STAGE_CUE_PREFIX
+from nova_avatar.memory.knowledge import Concept, KnowledgeBase, KnowledgeResult
+from nova_avatar.providers.asr import audio_context
+from nova_avatar.providers.base import (
     AudioOut,
     Expression,
     Interrupted,
@@ -19,8 +19,8 @@ from backend.providers.base import (
     TurnComplete,
     UserTranscript,
 )
-from backend.providers.llm import LocalQwenLlm
-from backend.providers.pipeline import (
+from nova_avatar.providers.llm import LocalQwenLlm
+from nova_avatar.providers.pipeline import (
     KNOWLEDGE_SUMMARY_CHARS,
     PipelineProvider,
     render_knowledge,
@@ -289,8 +289,8 @@ def _local_paths(tmp_path: Path) -> dict[str, object]:
 def test_pipeline_is_registered_when_all_local_models_exist(
     tmp_path: Path, knowledge: KnowledgeBase
 ) -> None:
-    from backend.application import build_provider_factories
-    from backend.config import detect_capabilities
+    from nova_avatar.application import build_provider_factories
+    from nova_avatar.config import detect_capabilities
     from tests.test_config import make_settings
 
     settings = make_settings(**_local_paths(tmp_path))
@@ -301,8 +301,8 @@ def test_pipeline_is_registered_when_all_local_models_exist(
 def test_pipeline_is_not_registered_when_a_local_model_is_missing(
     tmp_path: Path, knowledge: KnowledgeBase
 ) -> None:
-    from backend.application import build_provider_factories
-    from backend.config import detect_capabilities
+    from nova_avatar.application import build_provider_factories
+    from nova_avatar.config import detect_capabilities
     from tests.test_config import make_settings
 
     paths = _local_paths(tmp_path)
@@ -318,7 +318,7 @@ def test_pipeline_is_not_registered_when_a_local_model_is_missing(
 async def test_kokoro_retries_at_another_speed_when_the_model_returns_nan() -> None:
     import numpy as np
 
-    from backend.providers.tts import KokoroTts, Samples, Synthesize
+    from nova_avatar.providers.tts import KokoroTts, Samples, Synthesize
 
     speeds: list[float] = []
 
@@ -402,8 +402,8 @@ def test_knowledge_block_keeps_the_best_match_whole_and_shortens_the_rest() -> N
 def test_knowledge_block_names_where_each_concept_comes_from() -> None:
     course = Concept("herzberg", "Herzberg", (), "Two factors.", ("c3",), (), "course")
     block = render_knowledge(KnowledgeResult((course,), (), ()))
-    assert "- Herzberg (OB course notes): Two factors." in block
-    assert "presentation briefing, not" not in block
+    assert "- Herzberg (course notes): Two factors." in block
+    assert "knowledge documents, not" not in block
 
 
 async def test_pipeline_sends_only_the_last_three_exchanges(knowledge: KnowledgeBase) -> None:
@@ -477,8 +477,8 @@ async def test_a_failed_groq_turn_asks_for_the_next_fallback(
 def test_groq_is_registered_with_a_key_and_kokoro_only(
     tmp_path: Path, knowledge: KnowledgeBase
 ) -> None:
-    from backend.application import build_provider_factories
-    from backend.config import detect_capabilities
+    from nova_avatar.application import build_provider_factories
+    from nova_avatar.config import detect_capabilities
     from tests.test_config import make_settings
 
     paths = _local_paths(tmp_path)
@@ -494,8 +494,8 @@ def test_groq_is_registered_with_a_key_and_kokoro_only(
 
 
 def test_groq_is_not_registered_without_a_key(tmp_path: Path, knowledge: KnowledgeBase) -> None:
-    from backend.application import build_provider_factories
-    from backend.config import detect_capabilities
+    from nova_avatar.application import build_provider_factories
+    from nova_avatar.config import detect_capabilities
     from tests.test_config import make_settings
 
     settings = make_settings(**_local_paths(tmp_path))
@@ -505,7 +505,7 @@ def test_groq_is_not_registered_without_a_key(tmp_path: Path, knowledge: Knowled
 
 def test_kokoro_says_namaste_the_nepali_way() -> None:
     """English rules read it "NAM-ast"; it is "nuh-MUS-tay". Other phonemes are untouched."""
-    from backend.providers.tts import fix_pronunciations
+    from nova_avatar.providers.tts import fix_pronunciations
 
     assert fix_pronunciations("nˈæmæst, ˈɛvɹɪwˌʌn!") == "nəmˈʌstˌeɪ, ˈɛvɹɪwˌʌn!"
     assert fix_pronunciations("hˈɛloʊ!") == "hˈɛloʊ!"
@@ -571,7 +571,7 @@ async def test_ordinary_questions_do_not_touch_the_camera(knowledge: KnowledgeBa
 
 
 def test_the_backup_prompt_explains_camera_notes() -> None:
-    from backend.conversation.context import build_offline_instruction
+    from nova_avatar.conversation.context import build_offline_instruction
 
     prompt = build_offline_instruction("You are NOVA.", "groq")
     assert "<camera>" in prompt and "look at the camera" not in prompt

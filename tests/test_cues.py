@@ -1,7 +1,7 @@
 import pytest
 
-from backend.conversation.cues import cue_for
-from backend.providers.base import EMOTIONS, GESTURES, Expression
+from nova_avatar.conversation.cues import cue_for
+from nova_avatar.providers.base import EMOTIONS, GESTURES, Expression
 
 
 @pytest.mark.parametrize(

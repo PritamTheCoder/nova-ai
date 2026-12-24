@@ -12,26 +12,32 @@ from typing import TYPE_CHECKING, Final
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from backend.config import Capabilities, Settings, detect_capabilities
-from backend.conversation.orchestrator import Orchestrator, SendAudio, SendJson
-from backend.memory.knowledge import KnowledgeBase
-from backend.memory.session_store import SessionStore
-from backend.providers.base import ConversationProvider, ProviderConnectionError, VisionProvider
-from backend.providers.keys import KeyRing
-from backend.providers.realtime import GeminiLiveProvider
-from backend.providers.vision import (
+from nova_avatar.config import Capabilities, Settings, detect_capabilities
+from nova_avatar.conversation.orchestrator import Orchestrator, SendAudio, SendJson
+from nova_avatar.memory.knowledge import KnowledgeBase
+from nova_avatar.memory.session_store import SessionStore
+from nova_avatar.providers.base import ConversationProvider, ProviderConnectionError, VisionProvider
+from nova_avatar.providers.keys import KeyRing
+from nova_avatar.providers.realtime import GeminiLiveProvider
+from nova_avatar.providers.vision import (
     WARM_UP_IMAGE,
     FallbackVision,
     GeminiVision,
     LocalQwenVision,
 )
-from backend.transport.websocket import create_router
+from nova_avatar.transport.websocket import create_router
 
 if TYPE_CHECKING:
-    from backend.providers.tts import KokoroTts  # needs the `local` extra
+    from nova_avatar.providers.tts import TextToSpeech  # needs the `voice` or `local` extra
 
 logger = logging.getLogger(__name__)
-FRONTEND_DIR: Final = Path(__file__).resolve().parents[1] / "frontend"
+# Installed: the wheel carries the frontend inside the package. From the repository: ./frontend.
+_PACKAGED_FRONTEND: Final = Path(__file__).resolve().parent / "frontend"
+FRONTEND_DIR: Final = (
+    _PACKAGED_FRONTEND
+    if _PACKAGED_FRONTEND.is_dir()
+    else Path(__file__).resolve().parents[1] / "frontend"
+)
 _STANDARD_LOG_FIELDS: Final = frozenset(
     logging.LogRecord("", 0, "", 0, "", None, None).__dict__.keys() | {"message", "asctime"}
 )
@@ -93,7 +99,7 @@ def build_provider_factories(
             )
 
         factories["realtime"] = make_realtime
-    tts = build_kokoro(settings, capabilities)  # one voice model, shared by both backups
+    tts = build_voice(settings, capabilities)  # one voice, shared by both backups
     pipeline = build_pipeline_factory(settings, capabilities, knowledge, tts)
     if pipeline is not None:
         factories["pipeline"] = pipeline
@@ -103,13 +109,25 @@ def build_provider_factories(
     return factories
 
 
-def build_kokoro(settings: Settings, capabilities: Capabilities) -> "KokoroTts | None":
+def build_voice(settings: Settings, capabilities: Capabilities) -> "TextToSpeech | None":
+    """Kokoro speaks English; Piper speaks Nepali sentences when its voices are on disk."""
     kokoro, voices = settings.kokoro_model_path, settings.kokoro_voices_path
     if not capabilities.has_kokoro or kokoro is None or voices is None:
         return None
-    from backend.providers.tts import KokoroTts  # needs the `local` extra
+    from nova_avatar.providers.piper import BilingualTts, PiperTts, PiperVoice
+    from nova_avatar.providers.tts import KokoroTts  # needs the `voice` or `local` extra
 
-    return KokoroTts(kokoro.expanduser(), voices.expanduser())
+    english = KokoroTts(kokoro.expanduser(), voices.expanduser())
+    # Keyed by each avatar's English voice, which is what the pipeline asks to speak with.
+    nepali = {
+        _voice_for(settings, avatar): PiperVoice.parse(spec)
+        for avatar, spec in settings.nepali_voices.items()
+    }
+    present = {voice: piper for voice, piper in nepali.items() if piper.exists()}
+    if not present:
+        logger.info("no Nepali voice on disk: Kokoro reads every sentence (run `make models`)")
+        return english
+    return BilingualTts(english, PiperTts(present))
 
 
 def _voice_for(settings: Settings, avatar: str) -> str:
@@ -120,17 +138,17 @@ def build_groq_factory(
     settings: Settings,
     capabilities: Capabilities,
     knowledge: KnowledgeBase,
-    tts: "KokoroTts | None",
+    tts: "TextToSpeech | None",
 ) -> Callable[[str], ConversationProvider] | None:
-    """Backup when Gemini is out of quota: Groq hears and writes, Kokoro speaks locally."""
+    """Backup when Gemini is out of quota: Groq hears and writes, the local voice speaks."""
     key = settings.groq_api_key
     if not capabilities.has_groq or key is None or tts is None:
         return None
-    from backend.providers.groq import GroqAsr, GroqLlm, make_client
-    from backend.providers.pipeline import PipelineProvider
+    from nova_avatar.providers.groq import GroqAsr, GroqLlm, make_client
+    from nova_avatar.providers.pipeline import PipelineProvider
 
     client = make_client(key.get_secret_value())
-    asr = GroqAsr(settings.groq_asr_model, client)
+    asr = GroqAsr(settings.groq_asr_model, client, settings.speech_language)
     llm = GroqLlm(settings.groq_llm_model, client)
     return lambda avatar: PipelineProvider(
         asr, llm, tts, knowledge, voice=_voice_for(settings, avatar), backend="groq"
@@ -141,7 +159,7 @@ def build_pipeline_factory(
     settings: Settings,
     capabilities: Capabilities,
     knowledge: KnowledgeBase,
-    tts: "KokoroTts | None",
+    tts: "TextToSpeech | None",
 ) -> Callable[[str], ConversationProvider] | None:
     """Offline mode, when whisper, Kokoro and the local LLM are all on disk."""
     whisper, kokoro, voices, qwen = (
@@ -155,14 +173,14 @@ def build_pipeline_factory(
     if whisper is None or kokoro is None or voices is None or qwen is None or tts is None:
         return None
     # Imported here: these need the `local` extra, which only machines with the models have.
-    from backend.providers.asr import WhisperAsr
-    from backend.providers.llm import LocalQwenLlm
-    from backend.providers.pipeline import PipelineProvider
+    from nova_avatar.providers.asr import WhisperAsr
+    from nova_avatar.providers.llm import LocalQwenLlm
+    from nova_avatar.providers.pipeline import PipelineProvider
 
     # Loaded once per server and shared by every session's provider.
     # shortcut: the LLM holds its own copy of the Qwen weights next to local vision's (~3 GB
     # more); share one loaded model if memory gets tight.
-    asr = WhisperAsr(whisper.expanduser())
+    asr = WhisperAsr(whisper.expanduser(), settings.speech_language)
     llm = LocalQwenLlm(qwen.expanduser())
     return lambda avatar: PipelineProvider(
         asr, llm, tts, knowledge, voice=_voice_for(settings, avatar)
@@ -189,7 +207,7 @@ def build_vision_chain(
     )
     groq: tuple[VisionProvider, ...] = ()
     if capabilities.has_groq and groq_key is not None:
-        from backend.providers.groq import GroqVision, make_client
+        from nova_avatar.providers.groq import GroqVision, make_client
 
         client = make_client(groq_key.get_secret_value())
         groq = (GroqVision(settings.groq_vision_model, client),)
@@ -273,6 +291,7 @@ def create_app(settings: Settings, provider_overrides: ProviderFactories | None 
             },
             "default_mode": settings.default_mode,
             "knowledge_concepts": len(knowledge.concepts),
+            "knowledge_passages": len(knowledge.passages),  # from the user's own documents
         }
 
     app.include_router(create_router(make_orchestrator))

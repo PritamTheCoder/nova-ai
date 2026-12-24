@@ -1,0 +1,47 @@
+name: release
+
+# Push a tag to release:  make version V=X.Y.Z  ->  add "## X.Y.Z" to CHANGELOG.md  ->  commit
+#                         ->  git tag vX.Y.Z  ->  git push origin main vX.Y.Z
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write  # create the GitHub release
+  id-token: write  # PyPI trusted publishing: no API token stored anywhere
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: pypi  # one-time setup: see README.md, "Publishing to PyPI"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # setup-uv publishes no moving major tag
+      - name: Install dependencies
+        run: uv sync --frozen --extra local
+      - name: Tag, pyproject and changelog agree
+        run: |
+          version=$(uv run python -c "from scripts.check_skill import project_version as v; print(v())")
+          test "${GITHUB_REF_NAME}" = "v${version}" \
+            || { echo "tag ${GITHUB_REF_NAME} != pyproject.toml ${version}: run make version"; exit 1; }
+          grep -q "^## ${version}\b" CHANGELOG.md \
+            || { echo "CHANGELOG.md has no '## ${version}' section"; exit 1; }
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+      - name: Lint, format check, types, tests
+        run: make check
+      - name: Build the PyPI package and run its nova command
+        run: make package
+      - name: The installed nova reports the tagged version
+        run: |
+          installed=$(uvx --isolated --from "dist/nova_avatar-${VERSION}-py3-none-any.whl" nova version)
+          test "${installed}" = "${VERSION}" || { echo "nova version says ${installed}"; exit 1; }
+      - name: Publish nova-avatar to PyPI
+        run: >-
+          uv publish --trusted-publishing always
+          "dist/nova_avatar-${VERSION}-py3-none-any.whl" "dist/nova_avatar-${VERSION}.tar.gz"
+      - name: Release notes from CHANGELOG.md
+        run: awk -v v="## ${VERSION}" '$0 ~ "^"v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" --title "NOVA ${VERSION}" --notes-file notes.md

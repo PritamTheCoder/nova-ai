@@ -4,16 +4,16 @@ from pathlib import Path
 
 import pytest
 
-from backend.conversation.context import (
+from nova_avatar.conversation.context import (
     TOOL_SPECS,
     MemorySnapshot,
     ToolRouter,
     build_offline_instruction,
     build_system_instruction,
 )
-from backend.memory.knowledge import KnowledgeBase
-from backend.memory.session_store import Participant, SessionStore
-from backend.providers.base import ToolCall
+from nova_avatar.memory.knowledge import KnowledgeBase
+from nova_avatar.memory.session_store import Participant, SessionStore
+from nova_avatar.providers.base import ToolCall
 
 FIXTURE_KB = Path(__file__).parent / "fixtures" / "knowledge"
 PERSONA = "You are NOVA, an AI conversational colleague."
@@ -215,7 +215,7 @@ async def test_search_knowledge_returns_cited_payload(
     result = await router.handle(
         ToolCall("1", "search_knowledge", {"query": "psychological ownership"})
     )
-    assert result["provenance"] == "presentation briefing"
+    assert result["provenance"] == "knowledge documents"
 
 
 async def test_unknown_tool_returns_error_payload(store: SessionStore, kb: KnowledgeBase) -> None:
@@ -245,7 +245,16 @@ async def test_look_at_camera_reports_unavailable_when_camera_off(
 ) -> None:
     router, _ = make_router(store, kb, frame=None)
     result = await router.handle(ToolCall("1", "look_at_camera", {"question": "hi"}))
+    assert result == {"available": False, "reason": "camera is off"}
+
+
+async def test_look_at_camera_tells_a_camera_without_a_picture_apart_from_off(
+    store: SessionStore, kb: KnowledgeBase
+) -> None:
+    router, _ = make_router(store, kb, frame=b"")
+    result = await router.handle(ToolCall("1", "look_at_camera", {"question": "hi"}))
     assert result["available"] is False
+    assert "camera is on but sent no picture" in str(result["reason"])
 
 
 async def test_look_at_camera_passes_question_to_vision(
@@ -272,17 +281,28 @@ async def test_vision_timeout_reports_unavailable(store: SessionStore, kb: Knowl
     assert result["available"] is False
 
 
-def test_instruction_teaches_from_course_notes_with_a_check_question() -> None:
+def test_instruction_teaches_only_when_course_notes_are_loaded() -> None:
     empty = MemorySnapshot((), None, (), None, ())
-    instruction = build_system_instruction(PERSONA, "", empty, {})
+    instruction = build_system_instruction(PERSONA, "", empty, {}, frozenset({"course"}))
     assert "## Teaching" in instruction
-    assert "OB course notes" in instruction
+    assert "the course notes" in instruction
     assert "check question" in instruction
+    assert "## Teaching" not in build_system_instruction(PERSONA, "", empty, {})
+
+
+def test_the_built_in_rules_name_no_particular_event() -> None:
+    empty = MemorySnapshot((), None, (), None, ())
+    everything = frozenset({"documents", "course", "nova"})
+    online = build_system_instruction("", "", empty, {}, everything)
+    for text in (online, build_offline_instruction(online)):
+        for event_specific in ("briefing", "MGT 322", "Pokhara", "presenter", "classroom", " OB "):
+            assert event_specific not in text
 
 
 def test_search_knowledge_tool_mentions_course_notes() -> None:
     search = next(spec for spec in TOOL_SPECS if spec.name == "search_knowledge")
-    assert "OB course notes" in search.description
+    assert "course notes" in search.description
+    assert "briefing" not in search.description
 
 
 def test_instruction_explains_stage_cues() -> None:
@@ -292,12 +312,11 @@ def test_instruction_explains_stage_cues() -> None:
     assert "never read" in instruction
 
 
-def test_instruction_follows_the_official_syllabus_and_knows_about_itself() -> None:
+def test_instruction_knows_about_itself_when_its_documentation_is_loaded() -> None:
     empty = MemorySnapshot((), None, (), None, ())
-    instruction = build_system_instruction(PERSONA, "", empty, {})
-    assert "official" in instruction and "nine units" in instruction
-    assert "standard OB outline" not in instruction
-    assert "NOVA's own documentation" in instruction
+    with_docs = build_system_instruction(PERSONA, "", empty, {}, frozenset({"nova"}))
+    assert "NOVA's own documentation" in with_docs
+    assert "NOVA's own documentation" not in build_system_instruction(PERSONA, "", empty, {})
 
 
 def test_offline_instruction_says_how_nova_runs_offline(store: SessionStore) -> None:

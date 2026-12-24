@@ -8,15 +8,15 @@ from pathlib import Path
 
 import pytest
 
-from backend.memory.session_store import SessionStore
-from backend.providers.base import ToolCall
-from backend.providers.vision import (
+from nova_avatar.memory.session_store import SessionStore
+from nova_avatar.providers.base import ToolCall
+from nova_avatar.providers.vision import (
     VISION_INSTRUCTION,
     WARM_UP_IMAGE,
     LocalQwenVision,
     build_vision_prompt,
 )
-from backend.transport.messages import CameraMessage, FrameMessage, StartMessage
+from nova_avatar.transport.messages import CameraMessage, FrameMessage, StartMessage
 from tests.conftest import settle
 from tests.orchestrator_harness import make_harness
 
@@ -186,7 +186,7 @@ class _ScriptedVision:
 
 
 async def test_fallback_vision_moves_on_when_a_provider_fails_or_sees_nothing() -> None:
-    from backend.providers.vision import FallbackVision
+    from nova_avatar.providers.vision import FallbackVision
 
     broken = _ScriptedVision("local", RuntimeError("model crashed"))
     blind = _ScriptedVision("gemini", "  ")
@@ -197,7 +197,7 @@ async def test_fallback_vision_moves_on_when_a_provider_fails_or_sees_nothing() 
 
 
 async def test_fallback_vision_stops_at_the_first_answer() -> None:
-    from backend.providers.vision import FallbackVision
+    from nova_avatar.providers.vision import FallbackVision
 
     first, second = _ScriptedVision("local", "A pen."), _ScriptedVision("groq", "unused")
     assert await FallbackVision((first, second)).describe(b"jpeg", "?") == "A pen."
@@ -205,7 +205,7 @@ async def test_fallback_vision_stops_at_the_first_answer() -> None:
 
 
 async def test_fallback_vision_reports_the_last_failure_when_all_fail() -> None:
-    from backend.providers.vision import FallbackVision
+    from nova_avatar.providers.vision import FallbackVision
 
     vision = FallbackVision(
         (_ScriptedVision("local", RuntimeError("a")), _ScriptedVision("groq", RuntimeError("b")))
@@ -215,8 +215,8 @@ async def test_fallback_vision_reports_the_last_failure_when_all_fail() -> None:
 
 
 def _vision_chain(**values: object) -> tuple[str, ...]:
-    from backend.application import build_vision_chain
-    from backend.config import detect_capabilities
+    from nova_avatar.application import build_vision_chain
+    from nova_avatar.config import detect_capabilities
     from tests.test_config import make_settings
 
     settings = make_settings(**values)

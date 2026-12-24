@@ -31,7 +31,7 @@ class LocalTextModel(Protocol):
 
 
 def _default_loader(model_path: Path) -> LocalTextModel:
-    from backend.providers.local_mlx import LocalQwenText  # heavy MLX import, only when used
+    from nova_avatar.providers.local_mlx import LocalQwenText  # heavy MLX import, only when used
 
     return LocalQwenText(model_path)
 

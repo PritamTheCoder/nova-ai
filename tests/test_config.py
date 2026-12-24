@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from backend.config import Settings, detect_capabilities
+from nova_avatar.config import Settings, detect_capabilities
 
 # No local models unless a test asks: the defaults point at models/, which exists only on
 # machines that ran `make install`, and tests must not depend on that.
@@ -11,6 +11,7 @@ NO_LOCAL_MODELS: dict[str, object] = {
     "kokoro_model_path": None,
     "kokoro_voices_path": None,
     "whisper_model_path": None,
+    "nepali_voices": {},
 }
 
 

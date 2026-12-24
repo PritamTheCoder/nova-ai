@@ -1,4 +1,4 @@
-# NOVA in a container: the Gemini realtime mode and the Groq backup (with the local Kokoro voice).
+# NOVA in a container: the Gemini realtime mode and the Groq backup (with the local voices).
 # The fully offline mode and local camera vision need MLX on Apple Silicon, so they are not here:
 # run `make install && make run` on a Mac for those.
 FROM python:3.12-slim
@@ -10,18 +10,20 @@ WORKDIR /app
 
 # Dependencies first, so code changes do not reinstall them.
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev --extra voice
+RUN uv sync --frozen --no-dev --no-install-project
 
-# The Kokoro voice (~120 MB), baked into the image.
-COPY scripts/download_models.py scripts/download_models.py
-RUN python -m scripts.download_models --voice-only
+# The voices (Kokoro and Piper, ~260 MB), baked into the image. The downloader is a standalone
+# file, so this layer is cached until it changes.
+COPY nova_avatar/models.py /tmp/download_models.py
+RUN python /tmp/download_models.py --voice-only
 
-COPY main.py ./
-COPY backend backend
+COPY main.py README.md LICENSE ./
+COPY nova_avatar nova_avatar
 COPY frontend frontend
 COPY knowledge knowledge
 COPY prompts prompts
 COPY scripts scripts
+RUN uv sync --frozen --no-dev
 
 RUN useradd --create-home nova && mkdir -p data && chown -R nova data
 USER nova

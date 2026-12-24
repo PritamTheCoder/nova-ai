@@ -17,3 +17,5 @@ jobs:
         run: uv sync --frozen --extra local
       - name: Lint, format check, types, tests
         run: make check
+      - name: Build the PyPI package and run its nova command
+        run: make package

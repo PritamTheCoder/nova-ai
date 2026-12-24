@@ -8,18 +8,18 @@ from collections.abc import Awaitable, Callable, Coroutine, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Final
 
-from backend.conversation.context import (
+from nova_avatar.conversation.context import (
     STAGE_CUE_PREFIX,
     TOOL_SPECS,
     MemorySnapshot,
     ToolRouter,
     build_system_instruction,
 )
-from backend.conversation.cues import cue_for
-from backend.conversation.state_machine import ConversationState, Trigger, transition
-from backend.memory.knowledge import KnowledgeBase
-from backend.memory.session_store import Participant, SessionStore, Summary, Turn
-from backend.providers.base import (
+from nova_avatar.conversation.cues import cue_for
+from nova_avatar.conversation.state_machine import ConversationState, Trigger, transition
+from nova_avatar.memory.knowledge import KnowledgeBase
+from nova_avatar.memory.session_store import Participant, SessionStore, Summary, Turn
+from nova_avatar.providers.base import (
     AudioOut,
     ConversationProvider,
     Expression,
@@ -35,7 +35,7 @@ from backend.providers.base import (
     UserTranscript,
     VisionProvider,
 )
-from backend.transport.messages import (
+from nova_avatar.transport.messages import (
     AvatarMessage,
     CameraMessage,
     ClientMessage,
@@ -222,6 +222,7 @@ class Orchestrator:
             # The camera is switched on after Start, so offer the tool whenever vision exists;
             # the tool itself says when the camera is off.
             {"camera": self._vision is not None},
+            self._knowledge.collections,
         )
         try:
             await provider.connect(instruction, TOOL_SPECS, resume_handle)
@@ -387,7 +388,14 @@ class Orchestrator:
         result = await self._router.handle(call)
         if call.name == "look_at_camera":
             self._timer.vision_ms = round((self._clock() - started) * 1000)
-        logger.info("tool call", extra={"tool": call.name, "ok": "error" not in result})
+        logger.info(
+            "tool call",
+            extra={
+                "tool": call.name,
+                "ok": "error" not in result and result.get("available") is not False,
+                **({"reason": result["reason"]} if "reason" in result else {}),
+            },
+        )
         if provider is self._provider:
             await provider.send_tool_result(call, result)
 
@@ -624,6 +632,7 @@ class Orchestrator:
     # ----- camera and participants ----------------------------------------------------------
 
     async def _request_frame(self) -> bytes | None:
+        """None when the camera is off; empty bytes when it is on but the browser had no picture."""
         if not self._is_camera_enabled:
             return None
         request_id = uuid.uuid4().hex
@@ -631,7 +640,7 @@ class Orchestrator:
         self._frame_requests[request_id] = future
         try:
             await self._send_json({"type": "request_frame", "request_id": request_id})
-            return await future
+            return (await future) or b""
         finally:
             self._frame_requests.pop(request_id, None)
 

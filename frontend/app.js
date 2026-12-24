@@ -270,18 +270,30 @@ function setMode(mode) {
 // ----- camera (wired by camera.js when present) -------------------------------------------
 
 async function toggleCamera() {
-  const button = $("btn-camera");
   if (app.camera) {
     app.camera.stop();
     app.camera = null;
   } else {
     try {
-      app.camera = await startCamera($("camera-video"));
+      app.camera = await startCamera($("camera-video"), onCameraEnded);
       showNotice("info", "Camera on — NOVA can look when asked.");
-    } catch {
-      showNotice("warning", "Camera unavailable.");
+    } catch (error) {
+      const denied = error?.name === "NotAllowedError";
+      showNotice("warning", denied ? "Camera blocked: allow it in the browser's site settings." : "Camera unavailable.");
     }
   }
+  showCameraState();
+}
+
+function onCameraEnded() {
+  app.camera?.stop();
+  app.camera = null;
+  showNotice("warning", "Camera stopped. Turn it on again to let NOVA look.");
+  showCameraState();
+}
+
+function showCameraState() {
+  const button = $("btn-camera");
   const isOn = Boolean(app.camera);
   $("camera-card").classList.toggle("on", isOn);
   button.setAttribute("aria-pressed", String(isOn));

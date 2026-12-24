@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from backend.memory.knowledge import KnowledgeBase, KnowledgeError, KnowledgeResult
+from nova_avatar.memory.knowledge import KnowledgeBase, KnowledgeError, KnowledgeResult
 
 FIXTURE_DIR = Path(__file__).parent / "fixtures" / "knowledge"
 
@@ -57,7 +57,7 @@ def test_search_returns_empty_result_for_blank_query(fixture_kb: KnowledgeBase) 
 
 def test_tool_payload_carries_citations(fixture_kb: KnowledgeBase) -> None:
     payload = fixture_kb.search("psychological ownership").to_tool_payload(fixture_kb.sources)
-    assert payload["provenance"] == "presentation briefing"
+    assert payload["provenance"] == "knowledge documents"
     assert "Psychological ownership supports Initiative [1]" in payload["relationships"]  # type: ignore[operator]
     assert "1" in payload["sources"]  # type: ignore[operator]
 
@@ -83,7 +83,7 @@ def test_real_knowledge_loads_and_covers_spec_entities() -> None:
         "ai agents",
         "human-ai collaboration",
     } <= names
-    briefing_sources = {s for c in kb.concepts if c.collection == "briefing" for s in c.source_ids}
+    briefing_sources = {s for c in kb.concepts if c.collection == "documents" for s in c.source_ids}
     assert len([s for s in kb.sources if s.isdigit()]) == 15  # briefing bibliography
     assert briefing_sources <= kb.sources.keys()
 
@@ -115,19 +115,19 @@ def test_course_notes_are_searchable_and_labelled(tmp_path: Path) -> None:
     payload = kb.search("vroom expectancy").to_tool_payload(kb.sources)
     concepts = payload["concepts"]
     assert isinstance(concepts, list)
-    assert concepts[0]["from"] == "OB course notes"  # type: ignore[index]
-    assert "OB course notes" in str(payload["provenance"])
+    assert concepts[0]["from"] == "course notes"  # type: ignore[index]
+    assert "course notes" in str(payload["provenance"])
     assert "c1" in payload["sources"]  # type: ignore[operator]
 
 
-def test_briefing_results_stay_labelled_as_briefing(tmp_path: Path) -> None:
+def test_document_results_stay_labelled_as_documents(tmp_path: Path) -> None:
     kb = KnowledgeBase.load(_with_course(tmp_path, COURSE))
     payload = kb.search("psychological ownership").to_tool_payload(kb.sources)
-    assert payload["provenance"] == "presentation briefing"
-    assert payload["concepts"][0]["from"] == "presentation briefing"  # type: ignore[index]
+    assert payload["provenance"] == "knowledge documents"
+    assert payload["concepts"][0]["from"] == "knowledge documents"  # type: ignore[index]
 
 
-def test_course_source_ids_must_not_reuse_briefing_ids(tmp_path: Path) -> None:
+def test_course_source_ids_must_not_reuse_document_ids(tmp_path: Path) -> None:
     clashing = {**COURSE, "sources": [{"id": "1", "citation": "x", "url": None}]}
     clashing["concepts"] = [{**COURSE["concepts"][0], "source_ids": ["1"]}]  # type: ignore[index]
     with pytest.raises(KnowledgeError, match="source ids"):
@@ -136,13 +136,13 @@ def test_course_source_ids_must_not_reuse_briefing_ids(tmp_path: Path) -> None:
 
 def test_digest_lists_course_topics_separately(tmp_path: Path) -> None:
     kb = KnowledgeBase.load(_with_course(tmp_path, COURSE))
-    briefing, course = kb.digest().split("OB course notes")
+    briefing, course = kb.digest().split("Course notes")
     assert "Expectancy theory" in course
     assert "Expectancy theory" not in briefing
 
 
 def test_knowledge_without_course_file_still_loads(fixture_kb: KnowledgeBase) -> None:
-    assert all(c.collection == "briefing" for c in fixture_kb.concepts)
+    assert all(c.collection == "documents" for c in fixture_kb.concepts)
 
 
 def test_real_course_notes_cover_core_ob_topics() -> None:

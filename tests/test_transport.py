@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.application import create_app
-from backend.transport.messages import MAX_FRAME_BYTES
+from nova_avatar.application import create_app
+from nova_avatar.transport.messages import MAX_FRAME_BYTES
 from tests.test_config import make_settings
 
 
