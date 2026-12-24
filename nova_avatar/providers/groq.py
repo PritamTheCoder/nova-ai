@@ -1,6 +1,6 @@
 """Groq cloud speech recognition and text model, for when Gemini Live is out of quota.
 
-Paired with local Kokoro in the pipeline provider: Groq hears and writes, the laptop speaks.
+Paired with local Kokoro in the pipeline provider: Groq hears and writes, this computer speaks.
 Model ids verified against Groq's /models list for the configured key on 2026-12-21.
 """
 
@@ -13,7 +13,7 @@ from typing import Final
 
 import httpx
 
-from backend.providers.vision import MAX_ANSWER_TOKENS, build_vision_prompt
+from nova_avatar.providers.vision import MAX_ANSWER_TOKENS, build_vision_prompt
 
 GROQ_BASE_URL: Final = "https://api.groq.com/openai/v1"
 # A transcription or a first token arrives in under a second; anything slower is a failure.
@@ -54,9 +54,10 @@ def _failure(action: str, error: httpx.HTTPError) -> GroqError:
 
 
 class GroqAsr:
-    def __init__(self, model: str, client: httpx.AsyncClient) -> None:
+    def __init__(self, model: str, client: httpx.AsyncClient, language: str = "en") -> None:
         self._model = model
         self._client = client
+        self._language = language
 
     async def warm_up(self) -> None:
         """Nothing to load; the first request opens the connection."""
@@ -68,7 +69,7 @@ class GroqAsr:
             response = await self._client.post(
                 "/audio/transcriptions",
                 files={"file": ("speech.wav", _wav(pcm16k), "audio/wav")},
-                data={"model": self._model, "language": "en", "response_format": "json"},
+                data={"model": self._model, "language": self._language, "response_format": "json"},
             )
             response.raise_for_status()
         except httpx.HTTPError as error:

@@ -10,7 +10,7 @@ from google import genai
 from google.genai import errors, types
 from websockets.exceptions import ConnectionClosed, InvalidStatus, WebSocketException
 
-from backend.providers.base import (
+from nova_avatar.providers.base import (
     AudioOut,
     GoingAway,
     Interrupted,

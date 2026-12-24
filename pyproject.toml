@@ -1,27 +1,58 @@
 [project]
-name = "nova"
+name = "nova-avatar"
 version = "0.1.0"
-description = "NOVA — a real-time conversational AI colleague for live presentations"
+description = "NOVA: a talking 3D voice assistant you run on your own computer"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
+classifiers = [
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
 dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "pydantic-settings",
     "google-genai",
     "httpx",
+    # The local voices every install speaks with: Kokoro (English, the Groq backup and offline)
+    # and Piper (Nepali; it reuses kokoro-onnx's onnxruntime, phonemizer and espeak-ng).
+    "kokoro-onnx",
+    "numpy",
+    "pypdf",  # `nova knowledge build` reads PDFs
 ]
 
 [project.optional-dependencies]
-# voice: the Kokoro voice that the Groq backup speaks with (any platform, used by Docker).
-voice = ["kokoro-onnx", "numpy"]
-# local: everything for fully offline mode and local camera vision (Apple Silicon only: MLX).
-local = ["mlx-vlm", "kokoro-onnx", "pywhispercpp", "numpy"]
+# Kept so older commands (`uv sync --extra voice`) still work: the voices are now always in.
+voice = []
+# local: fully offline mode and local camera vision (Apple Silicon only: MLX).
+local = ["mlx-vlm", "pywhispercpp"]
+
+[project.scripts]
+nova = "nova_avatar.cli:main"
+
+[project.urls]
+Source = "https://github.com/PritamTheCoder/nova-ai"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nova_avatar"]
+
+# The browser app ships inside the package (nova_avatar/frontend), next to the code serving it.
+[tool.hatch.build.targets.wheel.force-include]
+"frontend" = "nova_avatar/frontend"
+
+[tool.hatch.build.targets.sdist]
+include = ["nova_avatar", "frontend", "README.md", "LICENSE", "CHANGELOG.md"]
 
 [dependency-groups]
-dev = ["pytest", "pytest-asyncio", "ruff", "pyright", "pypdf", "httpx"]
-
-[tool.uv]
-package = false
+dev = ["pytest", "pytest-asyncio", "ruff", "pyright", "httpx"]
 
 [tool.ruff]
 line-length = 100
@@ -33,8 +64,8 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC"]
 allowed-confusables = ["ˈ", "ˌ", "ɪ"]
 
 [tool.pyright]
-include = ["backend", "scripts", "tests"]
-strict = ["backend"]
+include = ["nova_avatar", "scripts", "tests"]
+strict = ["nova_avatar"]
 pythonVersion = "3.12"
 typeCheckingMode = "standard"
 venvPath = "."

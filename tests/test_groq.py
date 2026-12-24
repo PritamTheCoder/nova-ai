@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from backend.providers.groq import GroqAsr, GroqError, GroqLlm
+from nova_avatar.providers.groq import GroqAsr, GroqError, GroqLlm
 
 
 def _transport(handler: httpx.MockTransport) -> httpx.AsyncClient:
@@ -25,6 +25,19 @@ async def test_asr_sends_wav_in_english_and_returns_the_text() -> None:
     assert b'name="model"\r\n\r\nwhisper-large-v3-turbo' in body
     assert b'name="language"\r\n\r\nen' in body
     assert b"RIFF" in body and b"WAVE" in body  # PCM wrapped as a WAV file
+
+
+async def test_asr_listens_for_the_configured_language() -> None:
+    seen: list[httpx.Request] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json={"text": "नमस्ते"})
+
+    client = _transport(httpx.MockTransport(handle))
+    asr = GroqAsr("whisper-large-v3-turbo", client=client, language="ne")
+    assert await asr.transcribe(b"\x00\x00" * 16_000) == "नमस्ते"
+    assert b'name="language"\r\n\r\nne' in seen[0].content
 
 
 async def test_asr_skips_the_request_for_silence() -> None:
@@ -104,7 +117,7 @@ async def test_llm_reports_a_reply_that_stays_empty() -> None:
 
 
 async def test_groq_vision_sends_the_frame_as_an_image_and_returns_the_answer() -> None:
-    from backend.providers.groq import GroqVision
+    from nova_avatar.providers.groq import GroqVision
 
     bodies: list[dict[str, object]] = []
 
@@ -124,7 +137,7 @@ async def test_groq_vision_sends_the_frame_as_an_image_and_returns_the_answer() 
 
 
 async def test_groq_vision_failures_are_groq_errors() -> None:
-    from backend.providers.groq import GroqVision
+    from nova_avatar.providers.groq import GroqVision
 
     def handle(request: httpx.Request) -> httpx.Response:
         return httpx.Response(429, json={})

@@ -25,3 +25,6 @@ VISION_PLAN.md
 
 # The presenter briefing is not published; the notes extracted from it are in knowledge/*.json
 knowledge/presentation.pdf
+
+# Built Agensi skill ZIPs (make skill)
+dist/

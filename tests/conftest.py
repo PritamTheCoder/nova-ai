@@ -2,7 +2,7 @@ import asyncio
 from collections.abc import AsyncIterator, Mapping, Sequence
 from dataclasses import dataclass, field
 
-from backend.providers.base import (
+from nova_avatar.providers.base import (
     ProviderConnectionError,
     ProviderEvent,
     ToolCall,

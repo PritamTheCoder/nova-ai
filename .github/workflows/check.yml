@@ -15,5 +15,7 @@ jobs:
       # just is not used there).
       - name: Install dependencies
         run: uv sync --frozen --extra local
-      - name: Lint, format check, types, tests
+      - name: Lint, format check, types, tests, Agensi skill rules
         run: make check
+      - name: Build the PyPI package and run its nova command
+        run: make package

@@ -10,12 +10,12 @@ from typing import Final
 from google import genai
 from google.genai import types
 
-from backend.providers.base import VisionProvider
+from nova_avatar.providers.base import VisionProvider
 
 logger = logging.getLogger(__name__)
 
 VISION_INSTRUCTION: Final = (
-    "You are looking at one still frame from a classroom webcam, shared with consent. "
+    "You are looking at one still frame from a webcam, shared with consent. "
     "Describe only objects, gestures, text and the scene. Do not identify people or guess who "
     "anyone is, and do not judge age, ethnicity, personality or emotion. Answer the question "
     "in at most two short sentences."
@@ -35,7 +35,7 @@ def build_vision_prompt(question: str) -> str:
 
 
 def _default_loader(model_path: Path) -> DescribeFrame:
-    from backend.providers.local_mlx import load_local_qwen  # heavy MLX import, only when used
+    from nova_avatar.providers.local_mlx import load_local_qwen  # heavy MLX import, only when used
 
     return load_local_qwen(model_path, build_vision_prompt)
 

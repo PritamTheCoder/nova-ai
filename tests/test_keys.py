@@ -5,10 +5,10 @@ from google.genai import errors
 from websockets.exceptions import ConnectionClosed
 from websockets.frames import Close
 
-from backend.memory.knowledge import KnowledgeBase
-from backend.providers.base import ProviderConnectionError
-from backend.providers.keys import QUOTA_COOLDOWN_SECONDS, KeyLease, KeyRing
-from backend.providers.realtime import is_quota_error, is_recoverable_connect_error
+from nova_avatar.memory.knowledge import KnowledgeBase
+from nova_avatar.providers.base import ProviderConnectionError
+from nova_avatar.providers.keys import QUOTA_COOLDOWN_SECONDS, KeyLease, KeyRing
+from nova_avatar.providers.realtime import is_quota_error, is_recoverable_connect_error
 
 
 def lend(ring: KeyRing) -> KeyLease:
@@ -83,8 +83,8 @@ def test_quota_exhaustion_is_recoverable() -> None:
 
 
 def test_realtime_factory_rotates_keys_per_session(monkeypatch: pytest.MonkeyPatch) -> None:
-    from backend import application
-    from backend.config import detect_capabilities
+    from nova_avatar import application
+    from nova_avatar.config import detect_capabilities
     from tests.test_config import make_settings
 
     created: list[tuple[str, bool]] = []
@@ -141,8 +141,8 @@ async def test_connect_turns_handshake_rejection_into_provider_error() -> None:
     from collections.abc import AsyncIterator
     from contextlib import asynccontextmanager
 
-    from backend.providers.base import ProviderConnectionError
-    from backend.providers.realtime import GeminiLiveProvider
+    from nova_avatar.providers.base import ProviderConnectionError
+    from nova_avatar.providers.realtime import GeminiLiveProvider
 
     class RejectingLive:
         @asynccontextmanager
@@ -158,7 +158,7 @@ async def test_connect_turns_handshake_rejection_into_provider_error() -> None:
 
 
 def test_live_client_uses_configured_api_version() -> None:
-    from backend.providers.realtime import GeminiLiveProvider
+    from nova_avatar.providers.realtime import GeminiLiveProvider
 
     provider = GeminiLiveProvider("k", "gemini-live-1", None, api_version="v1alpha")
     options = provider._client._api_client._http_options  # pyright: ignore[reportPrivateUsage]
@@ -171,8 +171,8 @@ def test_realtime_factory_gives_up_when_every_key_is_out_of_quota(
     """Gemini then fails as unrecoverable, so the session moves on to Groq at once."""
     from collections.abc import Callable
 
-    from backend import application
-    from backend.config import detect_capabilities
+    from nova_avatar import application
+    from nova_avatar.config import detect_capabilities
     from tests.test_config import make_settings
 
     quota_callbacks: list[Callable[[], None]] = []

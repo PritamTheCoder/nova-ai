@@ -24,19 +24,42 @@ remembers who said what during the session.
   picks a name, and greets them.
 - **Proactive:** follows up when a question it asked goes unanswered.
 - **Keeps going when a service fails:** moves from Gemini to Groq to offline mode by itself.
+- **Speaks Nepali:** answers in Nepali when spoken to in Nepali (in Devanagari or romanized),
+  in every mode. In Groq and offline modes a local Piper voice speaks the Nepali replies. The
+  offline model's Nepali is the weakest: short and sometimes ungrammatical.
 
 **Three modes:** if one fails, NOVA moves on to the next by itself.
 
 | Mode | What runs where | Needs |
 |---|---|---|
 | **Gemini** (default) | Google's Gemini Live hears, thinks and speaks | `GEMINI_API_KEY` |
-| **Groq** (backup) | Groq's cloud hears (Whisper) and writes (an open Qwen model); the Kokoro voice runs on your machine | `GROQ_API_KEY` |
-| **Offline** | Everything on your machine: Whisper, Qwen 3.5 4B (MLX) and Kokoro | A Mac with Apple Silicon and ~4 GB for the models |
+| **Groq** (backup) | Groq's cloud hears (Whisper) and writes (an open Qwen model); the Kokoro (English) and Piper (Nepali) voices run on your machine | `GROQ_API_KEY` |
+| **Offline** | Everything on your machine: Whisper, Qwen 3.5 4B (MLX), Kokoro and Piper | A Mac with Apple Silicon and ~4 GB for the models |
 
 Order: **Gemini → Groq → Offline**. A Gemini key that runs out of quota is rested for 5 minutes,
 and when all your keys are out, the session moves to Groq. If Groq hits its rate limit, it goes offline.
 
-## Quick start (macOS or Linux)
+## Install as a command (macOS or Linux)
+
+The `nova` command keeps everything you own in `~/.nova`: keys, persona, documents, models and
+history. Set `NOVA_HOME` to use another folder. Until `nova-avatar` is on PyPI, install it from a
+clone with `uv tool install .` (or `uv tool install ".[local]"`).
+
+```bash
+uv tool install nova-avatar             # add "nova-avatar[local]" for offline mode (Apple Silicon)
+nova setup                              # creates ~/.nova and downloads the voices (~260 MB)
+nova setup --offline                    # also Whisper and Qwen (~3.6 GB, Apple Silicon)
+# add your key to ~/.nova/.env, then:
+nova start                              # background server; opens the browser when ready
+nova start --mode groq                  # or --mode offline; --port 8766
+nova status | nova logs -f | nova restart | nova stop
+nova knowledge build                    # after adding PDFs/Markdown to ~/.nova/knowledge/documents
+```
+
+Edit `~/.nova/persona.md` to change who NOVA is, then `nova restart`. To remove NOVA:
+`nova stop && uv tool uninstall nova-avatar` (your `~/.nova` folder stays until you delete it).
+
+## Quick start from the repository (macOS or Linux)
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/), `make`, and Chrome or
 Brave (for the microphone).
@@ -60,8 +83,8 @@ make run            # foreground; starts on Gemini, falls back to Groq, then off
 ```
 
 `make install` is safe to run again: it never overwrites `.env` and skips models it already has.
-On Apple Silicon it downloads about 4 GB: Kokoro, Whisper and Qwen. On Linux (with any GPU, or
-none) and other machines it downloads only the Kokoro voice (about 120 MB) and runs on the Gemini
+On Apple Silicon it downloads about 4 GB: Kokoro, Piper, Whisper and Qwen. On Linux (with any GPU,
+or none) and other machines it downloads only the voices (about 260 MB) and runs on the Gemini
 and Groq APIs, because offline mode needs MLX.
 
 ### Choosing the starting mode
@@ -105,7 +128,10 @@ the relative paths in it from the repository root, so always start it from there
 ## Development
 
 ```bash
-make check          # ruff, format check, pyright, pytest
+make check          # ruff, format check, pyright, pytest, Agensi skill rules
+make package        # build the PyPI package into dist/ and run its nova command
+make skill          # build the Agensi skill ZIP into dist/
+make version V=X.Y.Z  # set the release version in pyproject, the skill and its install pins
 make test           # tests only
 make probe          # check each Gemini key with a real Live connection (never prints keys)
 make bench          # local vision latency
@@ -113,7 +139,12 @@ uv run python -m scripts.benchmark groq      # spoken-turn latency through Groq
 uv run python -m scripts.benchmark pipeline  # spoken-turn latency fully offline
 ```
 
-Layout: `backend/` (FastAPI server, conversation orchestrator, providers), `frontend/`
+Releases: `make version V=X.Y.Z`, add a `## X.Y.Z` section to `CHANGELOG.md`, commit, then push the
+tag `vX.Y.Z`. The release workflow checks the tag against `pyproject.toml` and the changelog,
+runs every check, publishes `nova-avatar` to PyPI and creates the GitHub release.
+
+Layout: `nova_avatar/` (FastAPI server, conversation orchestrator, providers, the `nova` command
+in `cli.py`, packaged defaults in `defaults/`), `frontend/`
 (the stage, plain ES modules with no build step), `knowledge/` (course notes and briefing as
 JSON; the briefing PDF they were extracted from is not published, so `make knowledge` needs
 your own `knowledge/presentation.pdf`), `prompts/persona.md` (NOVA's character), `scripts/` (setup, probes, benchmarks),
@@ -133,4 +164,5 @@ NOVA's code is released under the [MIT licence](LICENSE). Third-party code and a
 TalkingHead and HeadAudio are MIT-licensed. The human avatar (`frontend/avatar/brunette.glb`) is
 **CC BY-NC 4.0**: non-commercial use only, with attribution ("Avatar created at Ready Player Me,
 distributed with TalkingHead by Mika Suominen"). Downloaded models keep their own licences:
-Kokoro (Apache-2.0), Whisper (MIT), Qwen 3.5 (see its model card).
+Kokoro (Apache-2.0), Whisper (MIT), Qwen 3.5 (see its model card), and the Piper Nepali
+voices: `google` (trained on OpenSLR 43, CC BY-SA 4.0) and `chitwan` (CC0).

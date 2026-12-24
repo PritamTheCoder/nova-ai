@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from backend.conversation.state_machine import ConversationState as S
-from backend.memory.session_store import SessionStore
-from backend.providers.base import AudioOut, Interrupted, NovaTranscript, TurnComplete
-from backend.transport.messages import PlaybackDoneMessage, StartMessage, VadMessage
+from nova_avatar.conversation.state_machine import ConversationState as S
+from nova_avatar.memory.session_store import SessionStore
+from nova_avatar.providers.base import AudioOut, Interrupted, NovaTranscript, TurnComplete
+from nova_avatar.transport.messages import PlaybackDoneMessage, StartMessage, VadMessage
 from tests.conftest import settle
 from tests.orchestrator_harness import Harness, make_harness
 
