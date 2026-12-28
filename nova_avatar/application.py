@@ -272,6 +272,7 @@ def create_app(settings: Settings, provider_overrides: ProviderFactories | None 
             send_json=send_json,
             send_audio=send_audio,
             default_mode=settings.default_mode,
+            local_vision=local_vision,
         )
 
     app = FastAPI(title="NOVA", lifespan=lifespan)
@@ -294,6 +295,6 @@ def create_app(settings: Settings, provider_overrides: ProviderFactories | None 
             "knowledge_passages": len(knowledge.passages),  # from the user's own documents
         }
 
-    app.include_router(create_router(make_orchestrator))
+    app.include_router(create_router(make_orchestrator, settings.socket_hosts()))
     app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
     return app

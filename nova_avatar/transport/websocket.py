@@ -1,8 +1,9 @@
 """The /ws endpoint: binary frames carry audio, text frames carry validated JSON messages."""
 
 import logging
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from typing import Final
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
@@ -17,12 +18,40 @@ MAX_AUDIO_FRAME_BYTES: Final = 32 * 1024
 
 type OrchestratorFactory = Callable[[SendJson, SendAudio], Orchestrator]
 
+# Browsers let any website open a WebSocket to 127.0.0.1, so the socket admits only NOVA's own
+# page: the Host must be this computer (which also stops DNS rebinding), and a browser's Origin
+# must be that same host. Clients without an Origin are local programs, not web pages.
+LOOPBACK_HOSTS: Final = frozenset({"127.0.0.1", "localhost", "::1"})
+POLICY_VIOLATION: Final = 1008
 
-def create_router(make_orchestrator: OrchestratorFactory) -> APIRouter:
+
+def _hostname(netloc: str) -> str:
+    return (urlsplit(f"//{netloc}").hostname or "").lower()
+
+
+def is_allowed(host: str | None, origin: str | None, allowed_hosts: Iterable[str]) -> bool:
+    allowed = LOOPBACK_HOSTS | {name.lower() for name in allowed_hosts}
+    if host is None or _hostname(host) not in allowed:
+        return False
+    if origin is None:
+        return True
+    parts = urlsplit(origin)
+    return parts.scheme in {"http", "https"} and parts.netloc.lower() == host.lower()
+
+
+def create_router(
+    make_orchestrator: OrchestratorFactory, allowed_hosts: Iterable[str] = ()
+) -> APIRouter:
     router = APIRouter()
+    extra_hosts = tuple(allowed_hosts)
 
     @router.websocket("/ws")
     async def conversation_socket(websocket: WebSocket) -> None:  # pyright: ignore[reportUnusedFunction]
+        host, origin = websocket.headers.get("host"), websocket.headers.get("origin")
+        if not is_allowed(host, origin, extra_hosts):
+            logger.warning("websocket refused", extra={"host": host, "origin": origin})
+            await websocket.close(code=POLICY_VIOLATION)
+            return
         await websocket.accept()
         is_open = True
 

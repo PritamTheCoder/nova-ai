@@ -156,6 +156,33 @@ def take_expressions(
     return _TAG.sub(strip_tag, buffer), tuple(expressions), held
 
 
+# Context blocks NOVA wraps around the prompt. A model sometimes repeats one at the end of its
+# answer, and the voice would read it out, so these blocks never reach speech.
+_CONTEXT_TAGS: Final = ("knowledge", "camera", "session_memory")
+_TAG_NAMES: Final = "|".join(_CONTEXT_TAGS)
+_CONTEXT_BLOCK: Final = re.compile(rf"<({_TAG_NAMES})>.*?</\1>", re.DOTALL)
+_CONTEXT_OPEN: Final = re.compile(rf"<(?:{_TAG_NAMES})>")
+_STRAY_TAG: Final = re.compile(rf"</?(?:{_TAG_NAMES})>")
+_PARTIAL_MARKUP: Final = re.compile(r"</?[a-z_]*$")
+
+
+def take_context_echo(buffer: str, final: bool = False) -> tuple[str, str]:
+    """Drop echoed context blocks such as ``<knowledge>…</knowledge>`` from streamed text.
+
+    Returns the text that is safe to speak and a held-back tail: an unclosed block, or what
+    may be the start of a tag split across chunks. When ``final``, an unclosed block is
+    dropped (it is repeated context, not an answer) and any other tail is released.
+    """
+    text, held = _CONTEXT_BLOCK.sub("", buffer), ""
+    if opened := _CONTEXT_OPEN.search(text):
+        text, held = text[: opened.start()], "" if final else text[opened.start() :]
+    elif (partial := _PARTIAL_MARKUP.search(text)) and not final:
+        tail = partial.group(0)
+        if any(f"<{n}>".startswith(tail) or f"</{n}>".startswith(tail) for n in _CONTEXT_TAGS):
+            text, held = text[: partial.start()], tail
+    return _STRAY_TAG.sub("", text), held
+
+
 def _shorten(summary: str) -> str:
     """The summary up to the last sentence end that fits, else a hard cut at a word."""
     if len(summary) <= KNOWLEDGE_SUMMARY_CHARS:
@@ -330,17 +357,19 @@ class PipelineProvider:
         messages = (*self._history[-HISTORY_MESSAGES:], ("user", prompt))
         spoken: list[str] = []
         try:
-            held = pending = ""
+            echo = held = pending = ""
             # Asterisks are markdown emphasis, which the voice cannot say.
             async for chunk in self._llm.stream(self._system, messages):
-                clean, expressions, held = take_expressions(held + chunk.replace("*", ""))
+                said, echo = take_context_echo(echo + chunk.replace("*", ""))
+                clean, expressions, held = take_expressions(held + said)
                 for expression in expressions:
                     self._emit(expression)
                 sentences, pending = take_sentences(pending + clean, is_first=not spoken)
                 for sentence in sentences:
                     await self._speak(sentence)
                     spoken.append(sentence)
-            clean, expressions, _ = take_expressions(held, final=True)
+            said, _ = take_context_echo(echo, final=True)
+            clean, expressions, _ = take_expressions(held + said, final=True)
             for expression in expressions:
                 self._emit(expression)
             if tail := " ".join((pending + clean).split()):

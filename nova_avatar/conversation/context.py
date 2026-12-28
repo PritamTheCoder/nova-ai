@@ -320,6 +320,10 @@ class ToolRouter:
         self.current_speaker: str | None = None
         self._is_current_unnamed = False
 
+    def use_vision(self, vision: VisionProvider | None) -> None:
+        """Swap the camera's vision when the mode changes (offline mode allows local only)."""
+        self._vision = vision
+
     async def handle(self, call: ToolCall) -> dict[str, object]:
         handlers: Mapping[str, Callable[[Mapping[str, object]], Awaitable[dict[str, object]]]] = {
             "set_current_speaker": self._set_current_speaker,

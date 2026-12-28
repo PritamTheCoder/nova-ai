@@ -63,6 +63,9 @@ SUMMARIZE_AFTER_TURNS: Final = 24
 # Quiet seconds after NOVA asks a question before it follows up once, unprompted.
 FOLLOW_UP_SECONDS: Final = 12.0
 DEFAULT_AVATAR: Final = "human"
+# Offline mode is a promise that nothing leaves the computer: it never falls back to an online
+# mode by itself, and it looks through the camera with local vision only.
+LOCAL_ONLY_MODE: Final = "pipeline"
 # When Gemini cannot be reached: Groq in the cloud first (fast, needs internet), then offline.
 FALLBACKS: Final = (
     ("groq", "Gemini is unavailable: switched to the Groq backup."),
@@ -102,12 +105,14 @@ class Orchestrator:
         summarizer: Summarizer | None = None,
         retry_delays_seconds: Sequence[float] = DEFAULT_RETRY_DELAYS_SECONDS,
         follow_up_seconds: float = FOLLOW_UP_SECONDS,
+        local_vision: VisionProvider | None = None,  # the only vision offline mode may use
     ) -> None:
         self._providers = providers
         self._store = store
         self._knowledge = knowledge
         self._persona = persona
         self._vision = vision
+        self._local_vision = local_vision
         self._send_json = send_json
         self._send_audio = send_audio
         self._clock = clock
@@ -146,9 +151,12 @@ class Orchestrator:
             knowledge=self._knowledge,
             session_id=self.session_id,
             request_frame=self._request_frame,
-            vision=self._vision,
+            vision=self._vision_for(self.mode),
             on_speaker_change=self._on_speaker_change,
         )
+
+    def _vision_for(self, mode: str) -> VisionProvider | None:
+        return self._local_vision if mode == LOCAL_ONLY_MODE else self._vision
 
     def _spawn(self, coroutine: Coroutine[object, object, None]) -> None:
         task = asyncio.create_task(coroutine)
@@ -221,7 +229,7 @@ class Orchestrator:
             await self._memory_snapshot(),
             # The camera is switched on after Start, so offer the tool whenever vision exists;
             # the tool itself says when the camera is off.
-            {"camera": self._vision is not None},
+            {"camera": self._vision_for(mode) is not None},
             self._knowledge.collections,
         )
         try:
@@ -230,6 +238,7 @@ class Orchestrator:
             await provider.close()
             raise
         self.mode = mode
+        self._router.use_vision(self._vision_for(mode))
         self._provider = provider
         self._generation += 1
         self._spawn(self._consume(provider, self._generation))
@@ -283,6 +292,14 @@ class Orchestrator:
         )
 
     async def _fallback_or_fail(self, reason: str) -> None:
+        if self.mode == LOCAL_ONLY_MODE:  # never send an offline user's speech online unasked
+            await self._provider_status("failed")
+            await self._notice(
+                "error",
+                f"{reason} Offline mode does not switch to an online mode by itself; "
+                "choose Gemini or Groq in Setup if you want to.",
+            )
+            return
         for mode, notice in FALLBACKS:
             if mode == self.mode or mode not in self._providers:
                 continue

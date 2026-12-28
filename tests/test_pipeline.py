@@ -25,6 +25,7 @@ from nova_avatar.providers.pipeline import (
     PipelineProvider,
     render_knowledge,
     split_sentences,
+    take_context_echo,
     take_expressions,
     take_sentences,
 )
@@ -575,3 +576,43 @@ def test_the_backup_prompt_explains_camera_notes() -> None:
 
     prompt = build_offline_instruction("You are NOVA.", "groq")
     assert "<camera>" in prompt and "look at the camera" not in prompt
+
+
+# --- echoed context never reaches the voice ------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("chunks", "expected"),
+    [
+        (
+            ("I see a red circle. <knowledge>NOVA's camera rules.</knowledge>",),
+            "I see a red circle. ",
+        ),
+        (("Yes. <kno", "wledge>\n- notes</know", "ledge> Done."), "Yes. Done."),
+        (("Hi. <camera>One frame</camera>",), "Hi. "),
+        (("Hi. <session_memory>Pritam asked", " about pay"), "Hi. "),  # never closed: dropped
+        (("Ok </knowledge>then.",), "Ok then."),  # a stray tag alone
+        (("Is 3 < 5? Yes, <b>bold</b>.",), "Is 3 < 5? Yes, <b>bold</b>."),  # not NOVA's tags
+        (("Ends with <",), "Ends with <"),  # a lone bracket is released at the end
+    ],
+)
+def test_take_context_echo_drops_echoed_blocks_across_chunks(
+    chunks: tuple[str, ...], expected: str
+) -> None:
+    said, held = [], ""
+    for chunk in chunks:
+        text, held = take_context_echo(held + chunk)
+        said.append(text)
+    text, _ = take_context_echo(held, final=True)
+    assert " ".join(("".join(said) + text).split()) == " ".join(expected.split())
+
+
+async def test_echoed_knowledge_is_not_spoken(knowledge: KnowledgeBase) -> None:
+    llm = FakeLlm(
+        chunks=("It means ownership. <know", "ledge>\n- Psychological ownership [1]\n</knowledge>")
+    )
+    provider, _, _, tts = await connected(knowledge, llm)
+    await provider.send_text("What is psychological ownership?")
+    await collect_until_turn_complete(provider)
+    assert " ".join(tts.spoken) == "It means ownership."
+    await provider.close()
