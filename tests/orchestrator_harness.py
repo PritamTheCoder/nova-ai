@@ -41,6 +41,8 @@ def make_harness(
     with_groq: bool = False,
     vision: VisionProvider | None = None,
     follow_up_seconds: float = 60.0,
+    default_mode: str = "realtime",
+    local_vision: VisionProvider | None = None,
 ) -> Harness:
     errors = list(connect_errors)
     providers: list[FakeProvider] = []
@@ -77,5 +79,7 @@ def make_harness(
         send_audio=send_audio,
         retry_delays_seconds=(0, 0, 0),
         follow_up_seconds=follow_up_seconds,
+        default_mode=default_mode,
+        local_vision=local_vision,
     )
     return Harness(orchestrator, store, providers, sent)

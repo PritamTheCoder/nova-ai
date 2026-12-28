@@ -61,7 +61,9 @@ from nova_avatar.providers.base import (  # noqa: E402
     UserTranscript,
 )
 from nova_avatar.transport.messages import (  # noqa: E402
+    CLIENT_MESSAGE_ADAPTER,
     AvatarMessage,
+    CameraMessage,
     PlaybackDoneMessage,
     ResetMessage,
     SetParticipantMessage,
@@ -430,6 +432,59 @@ async def test_gemini_failure_falls_back_to_groq_before_offline(store: SessionSt
     assert harness.orchestrator.mode == "groq"
     assert harness.json_messages("provider")[-1]["status"] == "fallback"
     assert "Groq" in str(harness.json_messages("notice")[-1]["message"])
+    await harness.orchestrator.close()
+
+
+async def test_offline_mode_never_falls_back_to_an_online_mode(store: SessionStore) -> None:
+    # Offline promises that nothing leaves the computer, so a failure stops instead of
+    # quietly sending the user's speech to Groq or Gemini.
+    failure = ProviderConnectionError("model crashed", is_recoverable=True)
+    harness = make_harness(
+        store,
+        connect_errors=[None, failure, failure, failure, failure],
+        with_pipeline=True,
+        with_groq=True,
+        default_mode="pipeline",
+    )
+    await start(harness)
+    harness.provider.push(ProviderError("model crashed", is_recoverable=True))
+    await settle(100)
+    assert {provider.name for provider in harness.providers} == {"pipeline"}
+    assert harness.json_messages("provider")[-1]["status"] == "failed"
+    assert "does not switch to an online mode" in str(
+        harness.json_messages("notice")[-1]["message"]
+    )
+    await harness.orchestrator.close()
+
+
+class _NamedVision:
+    def __init__(self, name: str) -> None:
+        self.name = name
+        self.questions: list[str] = []
+
+    async def describe(self, jpeg: bytes, question: str) -> str:
+        self.questions.append(question)
+        return f"seen by {self.name}"
+
+
+@pytest.mark.parametrize(("mode", "expected"), [("pipeline", "local"), ("realtime", "cloud")])
+async def test_offline_mode_looks_with_local_vision_only(
+    store: SessionStore, mode: str, expected: str
+) -> None:
+    cloud, local = _NamedVision("cloud"), _NamedVision("local")
+    harness = make_harness(
+        store, with_pipeline=True, vision=cloud, local_vision=local, default_mode=mode
+    )
+    await start(harness)
+    await harness.orchestrator.handle_message(CameraMessage(type="camera", enabled=True))
+    harness.provider.push(ToolCall("c1", "look_at_camera", {"question": "what is this?"}))
+    await settle()
+    request_id = harness.json_messages("request_frame")[-1]["request_id"]
+    frame = {"type": "frame", "request_id": request_id, "jpeg_b64": "anBlZw=="}
+    await harness.orchestrator.handle_message(CLIENT_MESSAGE_ADAPTER.validate_python(frame))
+    await settle()
+    used = {vision.name for vision in (cloud, local) if vision.questions}
+    assert used == {expected}
     await harness.orchestrator.close()
 
 

@@ -25,4 +25,7 @@ First public release, and the first on PyPI as `nova-avatar`.
 - The built-in instructions are generic: NOVA talks about "your knowledge documents"; teaching rules appear only when course notes are loaded.
 - Camera: the page waits for the first frame instead of sending none, notices when the camera stops, and says when the browser blocks it. NOVA tells "camera off" apart from "on but no picture", and the log records the reason.
 - The third-party notices list the licences of every model NOVA downloads.
+- Offline mode keeps everything on the computer: camera vision is local only, and a failure stops instead of switching to Groq or Gemini.
+- Groq and offline modes no longer read out context the model repeats, such as a `<knowledge>` block.
+- The conversation socket admits only NOVA's own page. Other websites open in the browser can no longer connect to it. `NOVA_ALLOWED_HOSTS` adds extra host names.
 - Release workflow: a tag must match `pyproject.toml` and have a changelog section. It runs every check, builds and smoke-tests the package, publishes it to PyPI and creates the GitHub release. CI builds the package on every push.

@@ -72,6 +72,15 @@ class Settings(BaseSettings):
     persona_path: Path = Path("prompts/persona.md")
     host: str = "127.0.0.1"
     port: int = 8765
+    # Extra host names the page may be opened from (comma-separated), beyond this computer's.
+    allowed_hosts: str = ""
+
+    def socket_hosts(self) -> tuple[str, ...]:
+        """Host names the WebSocket admits besides loopback; a wildcard bind adds none."""
+        names = [name.strip() for name in self.allowed_hosts.split(",") if name.strip()]
+        if self.host not in {"0.0.0.0", "::", ""}:
+            names.append(self.host)
+        return tuple(names)
 
     def gemini_api_keys(self) -> tuple[SecretStr, ...]:
         """Every configured key, in slot order, without blanks or duplicates."""
